@@ -247,7 +247,7 @@ export default function ProfilePage() {
             </div>
 
             {error && (
-              <div className="auth-alert" role="alert">
+              <div className="auth-alert" id="profile-error" role="alert">
                 {error}
               </div>
             )}
@@ -264,6 +264,8 @@ export default function ProfilePage() {
                     placeholder="Seu nome"
                     autoComplete="name"
                     required
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? 'profile-error' : undefined}
                   />
                 </span>
               </label>

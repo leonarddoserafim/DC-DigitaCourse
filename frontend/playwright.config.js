@@ -28,6 +28,12 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      testIgnore: /accessibility\.spec\.js/,
+    },
+    {
+      name: 'accessibility',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /accessibility\.spec\.js/,
     },
   ],
   webServer: [

@@ -25,7 +25,7 @@ const navigation = [
   { to: '/app/ranking', label: 'Ranking', icon: Users },
 ]
 
-export default function Sidebar({ open, onClose }) {
+export default function Sidebar({ open, onClose, sidebarRef }) {
   const { user, stats, logout } = useApp()
   const { showToast } = useToast()
   const navigate = useNavigate()
@@ -39,15 +39,19 @@ export default function Sidebar({ open, onClose }) {
 
   return (
     <aside
+      ref={sidebarRef}
+      id="app-sidebar"
       className={`app-sidebar${open ? ' is-open' : ''}`}
       aria-label="Navegação da área do aluno"
+      role={open ? 'dialog' : undefined}
+      aria-modal={open ? 'true' : undefined}
     >
       <div className="app-sidebar__head">
         <Logo light to="/app" />
         <button
           className="app-sidebar__close"
           type="button"
-          onClick={onClose}
+          onClick={() => onClose?.({ restoreFocus: true })}
           aria-label="Fechar menu"
         >
           <Close size={20} />

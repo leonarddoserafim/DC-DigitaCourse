@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Roadmap ativo — Entrega 04 concluída localmente |
-| **Data** | 26–27/11/2026 |
+| **Status** | Roadmap ativo — Entrega 05 concluída localmente |
+| **Data** | 26–29/11/2026 |
 | **Base** | Etapa 03 — API Spring Boot + PostgreSQL |
 | **Escopo** | 20 entregas de evolução de código e software |
 | **Idioma** | Português (pt-BR) |
@@ -51,6 +51,7 @@ Legenda de status:
 - **Entrega 02:** repositório Git em `main`, higiene de arquivos, CI de backend/front-end e guia de contribuição, validados localmente.
 - **Entrega 03:** ESLint, Prettier e `.editorconfig` no front-end, baseline corrigido e lint/formatação verificados na CI.
 - **Entrega 04:** 46 testes de componente com Vitest e React Testing Library, 11 testes E2E com Playwright, banco PostgreSQL dedicado e job de E2E na CI.
+- **Entrega 05:** auditoria axe-core em 15 rotas e 33 varreduras, 12 testes de acessibilidade, correções de teclado, foco, contraste e erros, roteiro manual com NVDA/VoiceOver e job de acessibilidade na CI.
 
 ### 2.2 Matriz de gaps
 
@@ -58,8 +59,8 @@ Legenda de status:
 | --- | --- | --- | --- |
 | Testes e qualidade | Até a Etapa 03, as verificações eram scripts temporários fora do repositório e não havia `src/test` | Regressões não eram detectáveis de forma reproduzível | 01, 02, 04 |
 | Versionamento e CI | Repositório e pipeline criados; execução remota e branch protection dependem de publicação | Ainda não há gate efetivo de merge no GitHub | 02 |
-| Qualidade do front-end | ESLint, Prettier, testes de componente e E2E implementados; ainda não há auditoria automatizada de acessibilidade | Regressões de estilo, utilitários e fluxos críticos agora são detectadas; barreiras de acessibilidade ainda podem passar | 03, 04, 05 |
-| Acessibilidade | Não há auditoria automatizada com axe nem roteiro assistivo | Barreiras de teclado, contraste e leitor de tela podem regredir | 05 |
+| Qualidade do front-end | ESLint, Prettier, testes de componente, E2E e auditoria automatizada de acessibilidade implementados | Regressões de estilo, utilitários, fluxos críticos e barreiras críticas/sérias agora são detectadas | 03, 04, 05 |
+| Acessibilidade | Auditoria axe, testes de teclado e roteiro manual implementados; execução real com leitor de tela permanece pendente | Barreiras automatizáveis e de teclado não regridem; cobertura assistiva real ainda depende de validação humana | 05 |
 | Contrato da API | Não há OpenAPI, versionamento formal nem testes de contrato | Front-end e futuras integrações dependem de conhecimento implícito | 06 |
 | Sessão e autenticação | JWT longo no `localStorage`, sem refresh, revogação ou lista de sessões | Token vazado permanece válido por até sete dias | 07 |
 | Abuso e força bruta | Não há rate limiting, backoff, captcha ou proteção no login/cadastro | Credenciais e endpoints públicos podem ser explorados | 08 |
@@ -113,7 +114,7 @@ Os itens abaixo não entram nas 20 entregas nesta fase. Podem ser avaliados depo
 | 02 | Versionamento Git, higiene e pipeline de CI | Fundação e qualidade | **Concluída localmente** | 01 | [Entrega 02](entrega-02-git-ci.md) |
 | 03 | Lint, formatação e análise estática do front-end | Fundação e qualidade | **Concluída localmente** | 02 | [Entrega 03](entrega-03-lint.md) |
 | 04 | Testes de componentes e E2E dos fluxos críticos | Fundação e qualidade | **Concluída localmente** | 02, 03 | [Entrega 04](entrega-04-testes.md) |
-| 05 | Acessibilidade automatizada e revisão assistiva | Fundação e qualidade | Planejada | 04 | A criar |
+| 05 | Acessibilidade automatizada e revisão assistiva | Fundação e qualidade | **Concluída localmente** | 04 | [Entrega 05](entrega-05-acessibilidade.md) |
 | 06 | Contrato OpenAPI e documentação viva da API | Fundação e qualidade | Planejada | 01 | A criar |
 | 07 | Endurecimento de sessão e autenticação | Segurança e identidade | Planejada | 01, 06 | A criar |
 | 08 | Rate limiting e proteção contra abuso | Segurança e identidade | Planejada | 07 | A criar |
@@ -295,33 +296,35 @@ A comprovação em execução remota da CI depende da publicação do repositór
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 29/11/2026 |
 | **Fase** | Fundação e qualidade |
 | **Dependências** | Entrega 04 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 05](entrega-05-acessibilidade.md) |
 
 **Objetivo:** garantir que as rotas principais sejam utilizáveis por teclado, leitores de tela e diferentes condições de visualização.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- integrar axe-core aos testes E2E;
-- auditar as rotas públicas e autenticadas em desktop e mobile;
-- revisar navegação por teclado, foco visível, ordem de tabulação e menus;
-- revisar contraste, tamanhos de alvo e estados de erro;
-- rever respeito a `prefers-reduced-motion`;
-- criar roteiro manual com NVDA ou VoiceOver;
-- corrigir achados e documentar limitações;
-- tornar a auditoria automatizada um gate da CI.
+- `@axe-core/playwright` integrado ao Playwright com tags WCAG 2.0, 2.1 e 2.2 A/AA;
+- 12 testes de acessibilidade, sendo 33 varreduras axe em 15 rotas públicas e autenticadas, desktop e mobile;
+- auditoria de menus, painel de notificações, confirmação de progresso, estados de erro, resultado da prática e movimento reduzido;
+- testes de teclado para skip links, menu mobile da landing, menu lateral, notificações, login demo e prática completa;
+- correções de nome acessível, contraste, foco, armadilha de foco, `inert`, alvos de toque e associação de erros;
+- suporte a `prefers-reduced-motion` validado por emulação;
+- roteiro manual para NVDA e VoiceOver, com registro de execução pendente;
+- job `Acessibilidade - auditoria automatizada` na CI e separação dos fluxos E2E.
 
-**Fora de escopo:** certificação WCAG completa e testes com todos os leitores de tela do mercado.
+**Fora de escopo:** certificação WCAG completa, testes com todos os leitores de tela e navegadores, testes com pessoas com deficiência e dispositivos móveis reais.
 
 **Critérios de aceite:**
 
-- [ ] Axe não reporta violações críticas ou sérias nas rotas principais.
-- [ ] Os fluxos principais são concluídos apenas com teclado.
-- [ ] Foco, labels, mensagens de erro e contraste são verificados.
+- [x] Axe não reporta violações críticas ou sérias nas rotas principais.
+- [x] Os fluxos principais são concluídos apenas com teclado.
+- [x] Foco, labels, mensagens de erro e contraste são verificados.
 - [ ] O roteiro manual está documentado e foi executado.
-- [ ] A CI bloqueia regressões críticas de acessibilidade.
+- [x] A CI bloqueia regressões críticas de acessibilidade.
+
+O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não foi possível neste ambiente e permanece como pendência de validação humana. A CI ainda não foi executada em remoto porque o repositório não foi publicado.
 
 ---
 
@@ -928,7 +931,7 @@ Uma entrega só é considerada concluída quando:
 ## 8. Próximos passos recomendados
 
 1. Publicar o repositório no GitHub, executar a CI e ativar a proteção da `main`.
-2. Fechar a fundação com **05 e 06**.
+2. Fechar a fundação com **06**.
 3. Antes de qualquer publicação, executar **07, 08, 09, 10 e 11**.
 4. Publicar com segurança depois de **12, 13 e 14**.
 5. Evoluir produto e administração com **15 a 20**, conforme prioridade acadêmica.
@@ -945,3 +948,4 @@ A próxima entrega só deve ser iniciada quando solicitada.
 | 24/11/2026 | 02 — Versionamento Git, higiene e CI | Repositório em `main`, 24 testes e build verdes localmente, workflow validado; publicação remota pendente |
 | 25/11/2026 | 03 — Lint, formatação e análise estática | ESLint 9, Prettier e `.editorconfig`; baseline de 15 erros corrigido; lint e formatação na CI; validação local completa |
 | 26–27/11/2026 | 04 — Testes de componentes e E2E | 46 testes de componente e 11 E2E em 1,2 min; banco PostgreSQL dedicado; job de E2E na CI; validação local completa |
+| 29/11/2026 | 05 — Acessibilidade automatizada | 12 testes de acessibilidade, 33 varreduras axe em 15 rotas, correções de teclado/foco/contraste/erros, roteiro NVDA/VoiceOver e job de acessibilidade na CI; execução assistiva real pendente |

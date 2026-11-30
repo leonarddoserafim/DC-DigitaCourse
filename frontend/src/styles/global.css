@@ -129,6 +129,12 @@ ol {
   border-radius: 4px;
 }
 
+#conteudo:focus,
+#app-content:focus,
+#auth-content:focus {
+  outline: none;
+}
+
 .progress :focus-visible,
 .cta-panel :focus-visible,
 .site-footer :focus-visible {
@@ -2600,7 +2606,7 @@ section[id] {
 
 .footer__col h4 {
   margin: 6px 0 14px;
-  color: rgba(255, 255, 255, 0.4);
+  color: #8fa3b0;
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 500;

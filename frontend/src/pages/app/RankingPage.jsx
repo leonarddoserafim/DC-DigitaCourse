@@ -141,7 +141,13 @@ export default function RankingPage() {
               </span>
             </div>
 
-            <div className="ranking-table-wrap">
+            {/* eslint-disable jsx-a11y/no-noninteractive-tabindex -- região rolável precisa receber foco para rolagem por teclado */}
+            <div
+              className="ranking-table-wrap"
+              role="region"
+              aria-label="Classificação completa do ranking"
+              tabIndex={0}
+            >
               <table className="ranking-table">
                 <thead>
                   <tr>
@@ -190,6 +196,7 @@ export default function RankingPage() {
                 </tbody>
               </table>
             </div>
+            {/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
 
             <p className="ranking-table-panel__note">
               <Users size={14} />

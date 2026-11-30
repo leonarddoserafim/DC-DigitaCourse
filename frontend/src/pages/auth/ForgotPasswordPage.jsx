@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         ) : (
           <>
             {error && (
-              <div className="auth-alert" role="alert">
+              <div className="auth-alert" id="forgot-error" role="alert">
                 {error}
               </div>
             )}
@@ -69,6 +69,8 @@ export default function ForgotPasswordPage() {
                     placeholder="voce@exemplo.com"
                     autoComplete="email"
                     required
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? 'forgot-error' : undefined}
                   />
                 </span>
               </label>

@@ -15,23 +15,17 @@ export default function Logo({ light = false, to = null }) {
 
   if (to) {
     return (
-      <Link
-        className={`logo${light ? ' logo--light' : ''}`}
-        to={to}
-        aria-label="DigitaCourse — ir para o início"
-      >
+      <Link className={`logo${light ? ' logo--light' : ''}`} to={to}>
         {content}
+        <span className="sr-only"> — ir para o início</span>
       </Link>
     )
   }
 
   return (
-    <a
-      className={`logo${light ? ' logo--light' : ''}`}
-      href="#top"
-      aria-label="DigitaCourse — voltar ao início"
-    >
+    <a className={`logo${light ? ' logo--light' : ''}`} href="#top">
       {content}
+      <span className="sr-only"> — voltar ao início</span>
     </a>
   )
 }

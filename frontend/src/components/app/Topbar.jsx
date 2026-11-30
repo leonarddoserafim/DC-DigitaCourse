@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
 import { getInitials } from '../../lib/format'
@@ -21,7 +22,12 @@ function getSectionName(pathname) {
   return 'Área do aluno'
 }
 
-export default function Topbar({ onOpenMenu, notificationsOpen, setNotificationsOpen }) {
+export default function Topbar({
+  sidebarOpen,
+  onOpenMenu,
+  notificationsOpen,
+  setNotificationsOpen,
+}) {
   const {
     user,
     stats,
@@ -36,6 +42,21 @@ export default function Topbar({ onOpenMenu, notificationsOpen, setNotifications
   const todayGoal = prefs.dailyGoalMinutes ?? 10
   const todayMinutes = Math.round(stats.todaySeconds / 60)
   const goalPercent = Math.min(100, Math.round((todayMinutes / todayGoal) * 100))
+  const bellRef = useRef(null)
+  const panelRef = useRef(null)
+
+  useEffect(() => {
+    if (!notificationsOpen) return undefined
+    const previous = document.activeElement
+    const bell = bellRef.current
+    const panel = panelRef.current
+    const first = panel?.querySelector('a[href], button:not([disabled])')
+    first?.focus()
+    return () => {
+      if (previous instanceof HTMLElement && previous !== document.body) previous.focus()
+      else bell?.focus()
+    }
+  }, [notificationsOpen])
 
   return (
     <header className="app-topbar">
@@ -45,6 +66,8 @@ export default function Topbar({ onOpenMenu, notificationsOpen, setNotifications
           type="button"
           onClick={onOpenMenu}
           aria-label="Abrir menu"
+          aria-expanded={sidebarOpen}
+          aria-controls="app-sidebar"
         >
           <Menu size={21} />
         </button>
@@ -68,6 +91,7 @@ export default function Topbar({ onOpenMenu, notificationsOpen, setNotifications
 
         <div className="app-notifications">
           <button
+            ref={bellRef}
             className={`app-icon-btn${notificationsOpen ? ' is-active' : ''}`}
             type="button"
             aria-label={`Notificações${unreadCount ? `, ${unreadCount} não lidas` : ''}`}
@@ -87,10 +111,16 @@ export default function Topbar({ onOpenMenu, notificationsOpen, setNotifications
                 aria-label="Fechar notificações"
                 onClick={() => setNotificationsOpen(false)}
               />
-              <div className="notif-panel" id="notification-panel">
+              <div
+                className="notif-panel"
+                id="notification-panel"
+                ref={panelRef}
+                role="region"
+                aria-labelledby="notification-panel-title"
+              >
                 <div className="notif-panel__head">
                   <div>
-                    <strong>Notificações</strong>
+                    <strong id="notification-panel-title">Notificações</strong>
                     <span>{unreadCount ? `${unreadCount} não lidas` : 'Tudo em dia'}</span>
                   </div>
                   <button
@@ -133,7 +163,7 @@ export default function Topbar({ onOpenMenu, notificationsOpen, setNotifications
           )}
         </div>
 
-        <Link className="app-topbar__user" to="/app/perfil" aria-label="Abrir perfil">
+        <Link className="app-topbar__user" to="/app/perfil" title="Abrir perfil">
           <span className="app-avatar app-avatar--sm">{getInitials(user?.name)}</span>
           <span className="app-topbar__user-name">{user?.name?.split(' ')[0]}</span>
         </Link>

@@ -20,6 +20,9 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const termsError = error.includes('termos')
+  const passwordError = error.includes('senhas')
+  const generalError = Boolean(error) && !termsError && !passwordError
 
   usePageMeta(
     'Criar conta — DigitaCourse',
@@ -71,7 +74,7 @@ export default function SignupPage() {
         </p>
 
         {error && (
-          <div className="auth-alert" role="alert">
+          <div className="auth-alert" id="signup-error" role="alert">
             {error}
           </div>
         )}
@@ -89,6 +92,8 @@ export default function SignupPage() {
                 placeholder="Como podemos chamar você?"
                 autoComplete="name"
                 required
+                aria-invalid={generalError}
+                aria-describedby={error ? 'signup-error' : undefined}
               />
             </span>
           </label>
@@ -105,6 +110,8 @@ export default function SignupPage() {
                 placeholder="voce@exemplo.com"
                 autoComplete="email"
                 required
+                aria-invalid={generalError}
+                aria-describedby={error ? 'signup-error' : undefined}
               />
             </span>
           </label>
@@ -122,7 +129,8 @@ export default function SignupPage() {
                 autoComplete="new-password"
                 minLength={6}
                 required
-                aria-describedby="signup-password-hint"
+                aria-invalid={passwordError || generalError}
+                aria-describedby={`signup-password-hint${error ? ' signup-error' : ''}`}
               />
               <button
                 className="field__eye"
@@ -151,12 +159,21 @@ export default function SignupPage() {
                 autoComplete="new-password"
                 minLength={6}
                 required
+                aria-invalid={passwordError || generalError}
+                aria-describedby={error ? 'signup-error' : undefined}
               />
             </span>
           </label>
 
           <label className="auth-check">
-            <input type="checkbox" name="terms" checked={form.terms} onChange={handleChange} />
+            <input
+              type="checkbox"
+              name="terms"
+              checked={form.terms}
+              onChange={handleChange}
+              aria-invalid={termsError}
+              aria-describedby={error ? 'signup-error' : undefined}
+            />
             <span>
               Concordo com os termos de uso e com o tratamento dos meus dados para esta demonstração
               local.

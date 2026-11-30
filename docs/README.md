@@ -20,9 +20,10 @@ O plano pós-Etapa 03 está dividido em 20 entregas, com objetivo, escopo, depen
 | 02 | Versionamento Git, higiene e pipeline de CI | Concluída localmente | [Entrega 02](entregas/entrega-02-git-ci.md) |
 | 03 | Lint, formatação e análise estática do front-end | Concluída localmente | [Entrega 03](entregas/entrega-03-lint.md) |
 | 04 | Testes de componentes e E2E dos fluxos críticos | Concluída localmente | [Entrega 04](entregas/entrega-04-testes.md) |
-| 05 a 20 | Acessibilidade, contrato, segurança, operação, administração e produto | Planejadas | [Roadmap completo](entregas/README.md) |
+| 05 | Acessibilidade automatizada e revisão assistiva | Concluída localmente | [Entrega 05](entregas/entrega-05-acessibilidade.md) |
+| 06 a 20 | Contrato, segurança, operação, administração e produto | Planejadas | [Roadmap completo](entregas/README.md) |
 
-As Entregas 02, 03 e 04 foram implementadas e validadas no ambiente local. A publicação do repositório no GitHub, a primeira execução remota da CI e a proteção da branch `main` permanecem como passos manuais.
+As Entregas 02, 03, 04 e 05 foram implementadas e validadas no ambiente local. A publicação do repositório no GitHub, a primeira execução remota da CI e a proteção da branch `main` permanecem como passos manuais.
 
 ## Como a documentação está organizada
 
@@ -37,7 +38,8 @@ docs/
 │   ├── entrega-01-testes-de-integracao.md
 │   ├── entrega-02-git-ci.md
 │   ├── entrega-03-lint.md
-│   └── entrega-04-testes.md
+│   ├── entrega-04-testes.md
+│   └── entrega-05-acessibilidade.md
 ├── etapas/
 │   ├── etapa-01-pagina-inicial.md
 │   ├── etapa-02-area-do-aluno.md

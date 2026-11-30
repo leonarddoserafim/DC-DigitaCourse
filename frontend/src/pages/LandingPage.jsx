@@ -23,7 +23,7 @@ export default function LandingPage() {
 
       <Navbar />
 
-      <main id="conteudo">
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Marquee />
         <Features />

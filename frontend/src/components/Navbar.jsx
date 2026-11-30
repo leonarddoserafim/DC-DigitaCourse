@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import Logo from './Logo'
@@ -15,6 +15,7 @@ export default function Navbar() {
   const { isAuthenticated } = useApp()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const menuRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -22,6 +23,16 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const previous = document.activeElement
+    const first = menuRef.current?.querySelector('a[href]')
+    first?.focus()
+    return () => {
+      if (previous instanceof HTMLElement && previous !== document.body) previous.focus()
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -85,7 +96,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="mobile-menu" id="mobile-menu">
+        <div className="mobile-menu" id="mobile-menu" ref={menuRef}>
           <nav className="mobile-menu__links" aria-label="Navegação móvel">
             {links.map((link, index) => (
               <a key={link.href} href={link.href} onClick={() => setOpen(false)}>

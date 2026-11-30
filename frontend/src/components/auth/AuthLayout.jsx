@@ -7,6 +7,10 @@ const keys = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p']
 export default function AuthLayout({ children }) {
   return (
     <div className="auth-shell">
+      <a className="skip-link" href="#auth-content">
+        Pular para o conteúdo
+      </a>
+
       <aside className="auth-aside">
         <div className="auth-aside__top">
           <Logo light to="/" />
@@ -79,7 +83,7 @@ export default function AuthLayout({ children }) {
         </blockquote>
       </aside>
 
-      <main className="auth-main">
+      <main className="auth-main" id="auth-content" tabIndex={-1}>
         <div className="auth-main__top">
           <Logo to="/" />
           <Link className="auth-main__back" to="/">

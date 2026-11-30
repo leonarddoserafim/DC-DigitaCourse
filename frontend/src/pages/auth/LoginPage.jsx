@@ -67,7 +67,7 @@ export default function LoginPage() {
         </p>
 
         {error && (
-          <div className="auth-alert" role="alert">
+          <div className="auth-alert" id="login-error" role="alert">
             {error}
           </div>
         )}
@@ -86,6 +86,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 required
                 aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'login-error' : undefined}
               />
             </span>
           </label>
@@ -102,7 +103,8 @@ export default function LoginPage() {
                 placeholder="Sua senha"
                 autoComplete="current-password"
                 required
-                aria-describedby="login-password-hint"
+                aria-invalid={Boolean(error)}
+                aria-describedby={`login-password-hint${error ? ' login-error' : ''}`}
               />
               <button
                 className="field__eye"

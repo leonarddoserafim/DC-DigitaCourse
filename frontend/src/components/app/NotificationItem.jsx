@@ -20,8 +20,9 @@ export default function NotificationItem({ notification, onRead, compact = false
       </span>
       <span className="notice__body">
         <span className="notice__top">
+          {!notification.read && <span className="sr-only">Não lida. </span>}
           <strong>{notification.title}</strong>
-          {!notification.read && <i className="notice__unread" aria-label="Não lida" />}
+          {!notification.read && <i className="notice__unread" aria-hidden="true" />}
         </span>
         <span className="notice__message">{notification.message}</span>
         <span className="notice__time">{formatRelativeTime(notification.createdAt)}</span>

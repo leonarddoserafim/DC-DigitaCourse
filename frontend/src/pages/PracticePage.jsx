@@ -41,6 +41,7 @@ export default function PracticePage() {
   const course = lesson ? courses.find((item) => item.id === lesson.courseId) : null
 
   const surfaceRef = useRef(null)
+  const resultHeadingRef = useRef(null)
   const startRef = useRef(null)
   const indexRef = useRef(0)
   const errorsRef = useRef(0)
@@ -93,6 +94,11 @@ export default function PracticePage() {
     },
     [],
   )
+
+  useEffect(() => {
+    if (!result) return
+    resultHeadingRef.current?.focus()
+  }, [result])
 
   if (!lesson) {
     return (
@@ -269,7 +275,9 @@ export default function PracticePage() {
               <Trophy size={16} />
               Lição concluída
             </span>
-            <h1>Boa, {firstName}.</h1>
+            <h1 ref={resultHeadingRef} tabIndex={-1}>
+              Boa, {firstName}.
+            </h1>
             <p>
               Você concluiu <strong>{lesson.title}</strong> em {course?.title}.
               {isNewRecord
