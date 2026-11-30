@@ -23,7 +23,7 @@ O plano pós-Etapa 03 está dividido em 20 entregas, com objetivo, escopo, depen
 | 05 | Acessibilidade automatizada e revisão assistiva | Concluída localmente | [Entrega 05](entregas/entrega-05-acessibilidade.md) |
 | 06 a 20 | Contrato, segurança, operação, administração e produto | Planejadas | [Roadmap completo](entregas/README.md) |
 
-As Entregas 02, 03, 04 e 05 foram implementadas e validadas no ambiente local. A publicação do repositório no GitHub, a primeira execução remota da CI e a proteção da branch `main` permanecem como passos manuais.
+As Entregas 02, 03, 04 e 05 foram implementadas e validadas no ambiente local. A primeira execução remota verde da CI e a proteção da branch `main` permanecem como passos manuais.
 
 ## Como a documentação está organizada
 

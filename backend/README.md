@@ -2,7 +2,7 @@
 
 API Spring Boot do DigitaCourse. Persiste contas, catálogo, tentativas, progresso, preferências e notificações no PostgreSQL, com autenticação JWT e senhas BCrypt.
 
-A documentação da etapa está em [`docs/etapas/etapa-03-banco-de-dados.md`](../docs/etapas/etapa-03-banco-de-dados.md). A evolução pós-Etapa 03 está no [roadmap de 20 entregas](../docs/entregas/README.md), com a [Entrega 01](../docs/entregas/entrega-01-testes-de-integracao.md) concluída e as [Entregas 02](../docs/entregas/entrega-02-git-ci.md), [03](../docs/entregas/entrega-03-lint.md) e [04](../docs/entregas/entrega-04-testes.md) concluídas localmente, incluindo CI, lint, formatação, testes de componente e E2E.
+A documentação da etapa está em [`docs/etapas/etapa-03-banco-de-dados.md`](../docs/etapas/etapa-03-banco-de-dados.md). A evolução pós-Etapa 03 está no [roadmap de 20 entregas](../docs/entregas/README.md), com a [Entrega 01](../docs/entregas/entrega-01-testes-de-integracao.md) concluída e as [Entregas 02](../docs/entregas/entrega-02-git-ci.md), [03](../docs/entregas/entrega-03-lint.md), [04](../docs/entregas/entrega-04-testes.md) e [05](../docs/entregas/entrega-05-acessibilidade.md) concluídas localmente, incluindo CI, lint, formatação, testes de componente, E2E e acessibilidade.
 
 ## Stack
 
@@ -87,9 +87,9 @@ O workflow [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) roda em pus
 - executa `mvn -B test` em `backend/`;
 - publica os relatórios Surefire como artefato.
 
-O job de front-end executa `npm ci`, `npm run test`, `npm run lint`, `npm run format:check` e `npm run build` com Node.js 22. O job de E2E sobe PostgreSQL 17, configura JDK 21 e Node.js 22, instala Chromium e executa `npm run test:e2e` contra a API real. Os três checks devem ficar verdes antes do merge.
+O job de front-end executa `npm ci`, `npm run test`, `npm run lint`, `npm run format:check` e `npm run build` com Node.js 22. O job de E2E sobe PostgreSQL 17, configura JDK 21 e Node.js 22, instala Chromium e executa `npm run test:e2e:flows` contra a API real. O job de acessibilidade usa o mesmo ambiente e executa `npm run test:a11y`, bloqueando violações críticas ou sérias. Os quatro checks devem ficar verdes antes do merge.
 
-A CI ainda não foi executada no GitHub porque o repositório não foi publicado em um remoto. O procedimento de publicação e proteção da `main` está em [`CONTRIBUTING.md`](../CONTRIBUTING.md) e na [Entrega 02](../docs/entregas/entrega-02-git-ci.md).
+O repositório já está publicado no GitHub. A primeira execução remota do workflow atual e a proteção da `main` ainda precisam ser concluídas; o procedimento está em [`CONTRIBUTING.md`](../CONTRIBUTING.md) e na [Entrega 02](../docs/entregas/entrega-02-git-ci.md).
 
 ## Variáveis de ambiente
 

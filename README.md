@@ -76,7 +76,7 @@ O DigitaCourse organiza a prática de digitação em uma jornada guiada. O aluno
 - Envio real de e-mails de recuperação, lembretes ou resumos.
 - Recuperação de senha automática por e-mail.
 - Verificação de e-mail no cadastro.
-- Publicação do repositório no GitHub, primeira execução remota da CI e proteção da branch `main`.
+- Primeira execução remota verde da CI e proteção da branch `main`.
 - Deploy público em um ambiente de produção.
 - Execução real do roteiro com NVDA ou VoiceOver; o roteiro está documentado e a validação local foi feita com teclado e a árvore de acessibilidade do Chromium.
 - Certificação WCAG completa.

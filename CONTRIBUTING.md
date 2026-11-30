@@ -134,7 +134,7 @@ Os relatórios Surefire, o conteúdo de `frontend/dist`, os relatórios HTML do 
 
 ## Proteção da branch main
 
-O repositório local já contém o workflow, mas a proteção da branch é uma configuração do GitHub e depende da publicação do repositório em um remoto. Depois de publicá-lo:
+O repositório já está publicado no GitHub. A proteção da branch é uma configuração do GitHub e ainda precisa ser ativada:
 
 1. Abra **Settings → Branches** no GitHub.
 2. Crie uma regra para `main`.
@@ -145,7 +145,7 @@ O repositório local já contém o workflow, mas a proteção da branch é uma c
 7. Bloqueie force pushes e exclusão da branch.
 8. Se houver mais de uma pessoa no projeto, exija ao menos uma aprovação.
 
-Com essa configuração, uma falha de teste de API, teste de componente, E2E, acessibilidade, lint, formatação ou build impede o merge. Enquanto o remoto não existir, essa proteção não pode ser comprovada.
+Com essa configuração, uma falha de teste de API, teste de componente, E2E, acessibilidade, lint, formatação ou build impede o merge. Enquanto a proteção não for ativada, ela não pode ser comprovada.
 
 ## Regras de código e dados
 

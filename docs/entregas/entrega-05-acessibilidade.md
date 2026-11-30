@@ -247,7 +247,7 @@ Registre como falha qualquer anúncio ausente, fora de ordem, repetido ou que n�
 | Acessibilidade isolada | `npm run test:a11y` | 12/12 testes, 2,7 min |
 | Workflow | `actionlint` | Sem erros |
 | YAML | `npx yaml-lint .github/workflows/ci.yml` | Válido |
-| CI remota | GitHub Actions | Não executada: o repositório ainda não tinha a primeira execução remota registrada nesta validação |
+| CI remota | GitHub Actions | O workflow anterior executou no commit `6503678` e o job de E2E falhou; o workflow desta entrega ainda não foi executado |
 
 A varredura axe não encontrou violações `critical` ou `serious` nas 33 execuções. Os avisos `moderate` e `minor` ficam registrados no log e no relatório anexado.
 
@@ -261,7 +261,7 @@ A varredura axe não encontrou violações `critical` ou `serious` nas 33 execu�
 - **Dispositivos:** desktop e mobile são emulados por viewport, não em aparelhos reais.
 - **Certificação:** a entrega não certifica conformidade WCAG. O alvo é o nível AA para as rotas cobertas.
 - **Gate:** apenas `critical` e `serious` bloqueiam. Violações menores não impedem o merge, mas devem ser corrigidas.
-- **CI remota:** o workflow foi validado com `actionlint` e `yaml-lint`, mas a primeira execução no GitHub depende da publicação e da autenticação do repositório.
+- **CI remota:** o workflow foi validado com `actionlint` e `yaml-lint`, mas ainda não teve uma execução remota verde com o job de acessibilidade.
 - **Ambiente:** a suíte depende de PostgreSQL, JDK 21, Maven e Chromium; ela não roda em um contêiner isolado sem esses serviços.
 
 ---
@@ -274,7 +274,7 @@ A varredura axe não encontrou violações `critical` ou `serious` nas 33 execu�
 - [ ] O roteiro manual está documentado e foi executado.
 - [x] A CI bloqueia regressões críticas de acessibilidade.
 
-O critério de execução manual permanece aberto até que uma pessoa execute o roteiro com NVDA ou VoiceOver e registre o resultado. A CI remota também depende da publicação do repositório.
+O critério de execução manual permanece aberto até que uma pessoa execute o roteiro com NVDA ou VoiceOver e registre o resultado. A CI remota também depende da primeira execução verde do workflow atual.
 
 ---
 

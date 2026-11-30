@@ -288,7 +288,7 @@ A única regra desativada manualmente é `react/prop-types`, porque o projeto us
 - [x] A CI publica traces e screenshots de falha.
 - [x] Os fluxos cobertos estão documentados.
 
-A comprovação em execução remota da CI depende da publicação do repositório.
+A execução remota do workflow atual ainda precisa ser concluída no GitHub.
 
 ---
 
@@ -324,7 +324,7 @@ A comprovação em execução remota da CI depende da publicação do repositór
 - [ ] O roteiro manual está documentado e foi executado.
 - [x] A CI bloqueia regressões críticas de acessibilidade.
 
-O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não foi possível neste ambiente e permanece como pendência de validação humana. A CI ainda não foi executada em remoto porque o repositório não foi publicado.
+O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não foi possível neste ambiente e permanece como pendência de validação humana. A primeira execução remota do workflow com o job de acessibilidade ainda não foi concluída.
 
 ---
 
@@ -913,7 +913,7 @@ Uma entrega só é considerada concluída quando:
 
 | Tema | Risco ou decisão pendente | Encaminhamento |
 | --- | --- | --- |
-| Repositório | Repositório Git e CI existem, mas não há remoto GitHub nem proteção da `main` | Publicar, executar a CI e ativar branch protection antes de mudanças grandes |
+| Repositório | Repositório publicado no GitHub; o workflow atual ainda não teve execução remota verde e a `main` não está protegida | Executar o workflow, corrigir falhas e ativar branch protection antes de mudanças grandes |
 | Banco de teste | A suíte exige PostgreSQL local ativo | Documentado; CI deve subir serviço PostgreSQL |
 | E2E local | A suíte E2E exige PostgreSQL, JDK 21 e Maven, além do Chromium do Playwright | Documentado no README e no `CONTRIBUTING.md`; CI prepara o ambiente |
 | Logout | O fluxo atual termina em `/entrar`, embora o Sidebar tente navegar para `/` | Comportamento registrado nos testes; reavaliar na Entrega 07 |
