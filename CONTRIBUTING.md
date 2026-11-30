@@ -1,6 +1,6 @@
 # Como contribuir — DigitaCourse
 
-Este documento descreve o fluxo de trabalho do DigitaCourse após as Entregas 02, 03 e 04: versionamento, validação local, lint, formatação, testes de componente, E2E, CI e revisão de mudanças.
+Este documento descreve o fluxo de trabalho do DigitaCourse após as Entregas 02, 03, 04 e 05: versionamento, validação local, lint, formatação, testes de componente, E2E, acessibilidade, CI e revisão de mudanças.
 
 ## Pré-requisitos
 
@@ -51,6 +51,15 @@ Quando a mudança afetar fluxos de interface, execute também o E2E. Ele exige P
 npm run test:e2e
 ```
 
+Para validar apenas os fluxos ou apenas a acessibilidade:
+
+```bash
+npm run test:e2e:flows
+npm run test:a11y
+```
+
+O `test:e2e` executa os 11 fluxos e os 12 testes de acessibilidade. A auditoria de acessibilidade usa axe-core com as tags WCAG 2.0, 2.1 e 2.2 A/AA; violações `critical` e `serious` bloqueiam a execução, enquanto `moderate` e `minor` são registradas como avisos no log e no relatório anexado.
+
 A suíte do backend usa o banco dedicado `digitacourse_test` e restaura a conta demo antes de cada teste. Ela nunca deve apontar para o banco de desenvolvimento `digitacourse`.
 
 Os testes de componente usam Vitest, React Testing Library e jsdom, sem banco ou navegador. A suíte E2E usa Playwright, API real e o banco `digitacourse_e2e`; a demo é restaurada antes e depois de cada teste e as contas `e2e.` são removidas no teardown.
@@ -98,7 +107,7 @@ Boas práticas:
 1. Atualize sua branch com `main`.
 2. Execute as validações locais do backend e do front-end.
 3. Abra o PR contra `main` e preencha o template.
-4. Aguarde os três checks da CI: **Backend - testes de integração**, **Front-end - qualidade e build** e **E2E - fluxos críticos**.
+4. Aguarde os quatro checks da CI: **Backend - testes de integração**, **Front-end - qualidade e build**, **E2E - fluxos críticos** e **Acessibilidade - auditoria automatizada**.
 5. Corrija falhas antes da revisão final.
 6. Faça o merge somente com os checks verdes. A estratégia recomendada é **Squash and merge**, seguida da exclusão da branch.
 
@@ -118,9 +127,10 @@ Jobs:
 | --- | --- |
 | **Backend - testes de integração** | Sobe PostgreSQL 17 como serviço, configura JDK 21 e executa `mvn -B test` em `backend/` |
 | **Front-end - qualidade e build** | Configura Node.js 22 e executa `npm ci`, `npm run test`, `npm run lint`, `npm run format:check` e `npm run build` em `frontend/` |
-| **E2E - fluxos críticos** | Sobe PostgreSQL 17, configura JDK 21 e Node.js 22, instala Chromium e executa `npm run test:e2e` em `frontend/` |
+| **E2E - fluxos críticos** | Sobe PostgreSQL 17, configura JDK 21 e Node.js 22, instala Chromium e executa `npm run test:e2e:flows` em `frontend/` |
+| **Acessibilidade - auditoria automatizada** | Sobe PostgreSQL 17, configura JDK 21 e Node.js 22, instala Chromium e executa `npm run test:a11y` em `frontend/`; violações críticas ou sérias bloqueiam o check |
 
-Os relatórios Surefire, o conteúdo de `frontend/dist`, o relatório HTML do Playwright e os traces/screenshots de falha são publicados como artefatos por sete dias. O Maven e o npm usam cache entre execuções.
+Os relatórios Surefire, o conteúdo de `frontend/dist`, os relatórios HTML do Playwright e os traces/screenshots de falha são publicados como artefatos por sete dias. O Maven e o npm usam cache entre execuções.
 
 ## Proteção da branch main
 
@@ -130,12 +140,12 @@ O repositório local já contém o workflow, mas a proteção da branch é uma c
 2. Crie uma regra para `main`.
 3. Marque **Require a pull request before merging**.
 4. Marque **Require status checks to pass before merging**.
-5. Selecione **Backend - testes de integração**, **Front-end - qualidade e build** e **E2E - fluxos críticos**.
+5. Selecione **Backend - testes de integração**, **Front-end - qualidade e build**, **E2E - fluxos críticos** e **Acessibilidade - auditoria automatizada**.
 6. Marque **Require branches to be up to date before merging**.
 7. Bloqueie force pushes e exclusão da branch.
 8. Se houver mais de uma pessoa no projeto, exija ao menos uma aprovação.
 
-Com essa configuração, uma falha de teste de API, teste de componente, E2E, lint, formatação ou build impede o merge. Enquanto o remoto não existir, essa proteção não pode ser comprovada.
+Com essa configuração, uma falha de teste de API, teste de componente, E2E, acessibilidade, lint, formatação ou build impede o merge. Enquanto o remoto não existir, essa proteção não pode ser comprovada.
 
 ## Regras de código e dados
 
@@ -156,7 +166,7 @@ Com essa configuração, uma falha de teste de API, teste de componente, E2E, li
 - [ ] `mvn -B test` passa com 24/24 testes, quando o backend foi alterado.
 - [ ] `npm ci`, `npm run test`, `npm run lint` e `npm run format:check` passam, quando o front-end foi alterado.
 - [ ] `npm run build` gera o build de produção, quando o front-end foi alterado.
-- [ ] `npm run test:e2e` passa com 11/11 testes, quando fluxos de interface foram alterados.
+- [ ] `npm run test:e2e` passa com 23/23 testes (11 de fluxos e 12 de acessibilidade), quando fluxos de interface foram alterados.
 - [ ] A documentação foi atualizada.
 - [ ] Não há segredos, dados locais ou artefatos de build no `git status`.
 - [ ] O PR descreve como validar e como reverter, se necessário.
@@ -175,6 +185,8 @@ Com essa configuração, uma falha de teste de API, teste de componente, E2E, li
 | Playwright não encontra o navegador | Execute `npx playwright install chromium` em `frontend/` |
 | E2E falha por porta ocupada | Feche processos nas portas 8081 e 4173 ou ajuste `DIGITACOURSE_E2E_API_PORT` e `DIGITACOURSE_E2E_WEB_PORT` |
 | Teste E2E falha sem detalhes | Abra `npm run test:e2e:report` e inspecione o trace da falha |
+| Auditoria de acessibilidade falha | Abra o relatório do Playwright e o anexo `axe-report.json`; corrija a causa em vez de desativar a regra |
+| Leitor de tela não anunciou um fluxo | Siga o roteiro manual da [Entrega 05](docs/entregas/entrega-05-acessibilidade.md) e registre navegador, leitor e versão |
 | `target` bloqueado no Windows | Feche processos Java e tente novamente; o OneDrive pode atrasar a liberação de arquivos |
 
 ## Referências
@@ -185,3 +197,4 @@ Com essa configuração, uma falha de teste de API, teste de componente, E2E, li
 - [Entrega 02 — Git e CI](docs/entregas/entrega-02-git-ci.md)
 - [Entrega 03 — lint e formatação](docs/entregas/entrega-03-lint.md)
 - [Entrega 04 — testes de componentes e E2E](docs/entregas/entrega-04-testes.md)
+- [Entrega 05 — acessibilidade](docs/entregas/entrega-05-acessibilidade.md)
