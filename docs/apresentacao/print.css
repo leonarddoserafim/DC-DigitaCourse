@@ -1,0 +1,53 @@
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 1280px;
+    height: auto;
+    overflow: visible;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .deck {
+    position: static;
+    inset: auto;
+    width: 1280px;
+    background: #fff;
+  }
+
+  .slide,
+  .slide.is-active {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex !important;
+    width: 1280px;
+    height: 720px;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .slide::before {
+    display: none;
+  }
+
+  .hud,
+  .progressbar,
+  .overlay {
+    display: none !important;
+  }
+}

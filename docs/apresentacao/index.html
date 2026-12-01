@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Apresentação do DigitaCourse: produto, documentação, arquitetura, PoC full-stack e próximos passos."
+    />
+    <title>DigitaCourse — Apresentação</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="slides.css" />
+    <link rel="stylesheet" href="slides2.css" />
+    <link rel="stylesheet" href="print.css" />
+  </head>
+  <body>
+    <div class="progressbar" aria-hidden="true"><span id="progress"></span></div>
+
+    <main class="deck" id="deck" aria-label="Apresentação do projeto DigitaCourse">
+      <section class="slide slide--cover" data-title="Capa">
+        <div class="cover">
+          <div class="cover__copy">
+            <div class="cover__brand"><span class="keycap">D</span> DigitaCourse</div>
+            <p class="cover__eyebrow">Projeto acadêmico • Fatec Praia Grande • 2026</p>
+            <h1>Da primeira tecla<br />à <em>fluência.</em></h1>
+            <p class="cover__lead">
+              Uma plataforma full-stack que transforma velocidade e precisão em confiança —
+              com trilhas guiadas, feedback em tempo real e progresso que faz sentido.
+            </p>
+            <div class="cover__meta">
+              <span>React + Spring Boot + PostgreSQL</span>
+              <span>PoC com banco real</span>
+              <span>23 testes E2E</span>
+            </div>
+          </div>
+          <div class="cover__visual">
+            <div class="cover__key cover__key--f" aria-hidden="true">F</div>
+            <div class="cover__key cover__key--j" aria-hidden="true">J</div>
+            <div class="browser-frame cover__browser">
+              <div class="browser-bar">
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-dot"></span>
+                <span class="browser-url">app.digitacourse.local/painel</span>
+              </div>
+              <img
+                src="../assets/etapa-03/03-dashboard.png"
+                alt="Painel do aluno do DigitaCourse com próxima lição, meta diária e gráfico de evolução"
+              />
+            </div>
+            <span class="cover__year">AVALIAÇÃO • DOCUMENTAÇÃO • ARQUITETURA • POC</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-title="A ideia">
+        <div class="topline">
+          <span>01 / A ideia</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Digitar é uma habilidade de base. <em>Aprender ainda é tentativa e erro.</em></h2>
+        <p class="lead">
+          Cursos tradicionais mostram velocidade, mas raramente conduzem o próximo passo. O
+          DigitaCourse parte da jornada do aluno, não da lista de exercícios.
+        </p>
+        <div class="content">
+          <div class="idea-wrap">
+            <div class="idea-grid">
+              <div class="idea-quote">
+                <p>“Velocidade sem precisão é só pressa. <em>Confiança vem do ritmo certo.</em>”</p>
+                <small>
+                  A proposta é curta: prática diária, feedback imediato e uma evolução que o aluno
+                  consegue enxergar.
+                </small>
+              </div>
+              <div class="idea-cards">
+                <article class="card card--flat idea-card">
+                  <span class="idea-card__icon">01</span>
+                  <div>
+                    <h3>Sem direção</h3>
+                    <p>O iniciante não sabe qual tecla treinar, em que ordem ou quando avançar.</p>
+                  </div>
+                </article>
+                <article class="card card--flat idea-card">
+                  <span class="idea-card__icon">02</span>
+                  <div>
+                    <h3>Feedback tardio</h3>
+                    <p>Erros e velocidade aparecem no fim; a correção chega longe do gesto.</p>
+                  </div>
+                </article>
+                <article class="card card--flat idea-card">
+                  <span class="idea-card__icon">03</span>
+                  <div>
+                    <h3>Progresso invisível</h3>
+                    <p>Sem histórico, fica difícil perceber melhora e manter a constância.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div class="idea-flow" aria-label="Fluxo da jornada do aluno">
+              <span class="idea-flow__label">A jornada</span>
+              <span class="idea-flow__item">escolher trilha</span>
+              <span class="idea-flow__arrow">→</span>
+              <span class="idea-flow__item">praticar</span>
+              <span class="idea-flow__arrow">→</span>
+              <span class="idea-flow__item">receber feedback</span>
+              <span class="idea-flow__arrow">→</span>
+              <span class="idea-flow__item">acompanhar evolução</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="O produto em uma jornada">
+        <div class="topline">
+          <span>01 / A ideia</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Uma jornada guiada, <em>não uma pilha de exercícios.</em></h2>
+        <p class="lead">
+          O produto conecta catálogo, prática e leitura de evolução em um ciclo simples — e
+          persistente de verdade.
+        </p>
+        <div class="content">
+          <div class="journey">
+            <div class="journey__steps">
+              <article class="journey__step">
+                <span class="num">01</span>
+                <div>
+                  <h3>Escolha a trilha</h3>
+                  <p>Três níveis, seis módulos e doze lições com progressão clara.</p>
+                </div>
+              </article>
+              <article class="journey__step">
+                <span class="num">02</span>
+                <div>
+                  <h3>Pratique com feedback</h3>
+                  <p>Próxima tecla, erros, WPM e precisão em tempo real, durante o exercício.</p>
+                </div>
+              </article>
+              <article class="journey__step">
+                <span class="num">03</span>
+                <div>
+                  <h3>Veja o resultado</h3>
+                  <p>XP, bônus de precisão, recorde e a próxima lição recomendada.</p>
+                </div>
+              </article>
+              <article class="journey__step">
+                <span class="num">04</span>
+                <div>
+                  <h3>Acompanhe a evolução</h3>
+                  <p>Histórico, gráficos, sequência, desafios, conquistas e ranking.</p>
+                </div>
+              </article>
+            </div>
+            <div class="journey__shot">
+              <div class="shot">
+                <img
+                  src="../assets/etapa-03/08-pratica.png"
+                  alt="Tela de prática de digitação com texto, próxima tecla e métricas em tempo real"
+                />
+              </div>
+              <div class="floating-stat">
+                <span class="floating-stat__label">última tentativa</span>
+                <strong>66 WPM</strong>
+                <small>98,1% de precisão</small>
+              </div>
+              <p class="journey__caption">Tela real de prática • conta de demonstração</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Personas e escopo">
+        <div class="topline">
+          <span>01 / A ideia</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Quem usa — e o que está <em>de propósito</em> fora.</h2>
+        <p class="lead">
+          Delimitar o escopo é uma decisão de engenharia: reduz risco, mantém a PoC honesta e
+          deixa claro o que a próxima etapa deve resolver.
+        </p>
+        <div class="content">
+          <div class="scope">
+            <article class="card actor-card">
+              <div class="actor-card__top">
+                <span class="actor-icon">V</span>
+                <div>
+                  <h3>Visitante</h3>
+                  <span class="actor-card__role">antes da sessão</span>
+                </div>
+              </div>
+              <ul>
+                <li>Conhece a proposta na landing page.</li>
+                <li>Cria uma conta com validação real.</li>
+                <li>Entra com e-mail e senha ou conta demo.</li>
+                <li>É redirecionado de volta à rota protegida.</li>
+              </ul>
+              <div class="scope-note">Rotas públicas + sessão JWT</div>
+            </article>
+
+            <article class="card actor-card">
+              <div class="actor-card__top">
+                <span class="actor-icon">A</span>
+                <div>
+                  <h3>Aluno</h3>
+                  <span class="actor-card__role">jornada autenticada</span>
+                </div>
+              </div>
+              <ul>
+                <li>Consulta trilhas, módulos e lições.</li>
+                <li>Pratica e registra tentativas.</li>
+                <li>Acompanha progresso, desafios e conquistas.</li>
+                <li>Consulta ranking, notificações e perfil.</li>
+              </ul>
+              <div class="scope-note">15 rotas • 12 endpoints principais</div>
+            </article>
+
+            <article class="card actor-card actor-card--out">
+              <div class="actor-card__top">
+                <span class="actor-icon">×</span>
+                <div>
+                  <h3>Fora desta fase</h3>
+                  <span class="actor-card__role">escopo explícito</span>
+                </div>
+              </div>
+              <ul>
+                <li>Área administrativa de conteúdo e alunos.</li>
+                <li>Envio real de e-mails e recuperação automática.</li>
+                <li>Ranking real com anti-fraude.</li>
+                <li>Deploy público, HTTPS e aplicativo nativo.</li>
+              </ul>
+              <div class="scope-note">Roadmap 06–20 endereça as lacunas</div>
+            </article>
+
+            <div class="scope-band">
+              <span><b>Sessão</b> JWT + BCrypt</span>
+              <span><b>Dados</b> PostgreSQL + Flyway</span>
+              <span><b>Demo</b> conta restaurável</span>
+              <span><b>Fora</b> admin, e-mail real, deploy</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Requisitos">
+        <div class="topline">
+          <span>02 / Documentação e modelagem</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Requisitos que viraram comportamento <em>— e teste.</em></h2>
+        <p class="lead">
+          Oito requisitos funcionais organizam o produto. Cada um tem rastro em caso de uso,
+          endpoint e camada de verificação.
+        </p>
+        <div class="content">
+          <div class="req-wrap">
+            <div class="req-grid">
+              <article class="card card--flat req">
+                <span class="req__id">RF01</span>
+                <div><h3>Autenticação e sessão</h3><p>Cadastro, login, demo e rotas protegidas.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF02</span>
+                <div><h3>Catálogo de trilhas</h3><p>Trilhas, módulos e lições servidos pela API.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF03</span>
+                <div><h3>Prática com feedback</h3><p>Próxima tecla, erros, WPM e precisão em tempo real.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF04</span>
+                <div><h3>Registro de tentativas</h3><p>Persistência de métricas, XP e conclusão.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF05</span>
+                <div><h3>Progresso e histórico</h3><p>Gráficos, sequência, heatmap e próximos passos.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF06</span>
+                <div><h3>Desafios e conquistas</h3><p>Metas derivadas do uso e marcos de evolução.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF07</span>
+                <div><h3>Ranking e notificações</h3><p>Períodos, opt-out e leitura persistida.</p></div>
+              </article>
+              <article class="card card--flat req">
+                <span class="req__id">RF08</span>
+                <div><h3>Perfil e preferências</h3><p>Nome, meta diária, privacidade e restauração da demo.</p></div>
+              </article>
+            </div>
+            <div class="rnf">
+              <span class="rnf__label">Requisitos não funcionais</span>
+              <div class="rnf__items">
+                <span>Segurança: BCrypt + JWT</span>
+                <span>Acessibilidade AA nas rotas cobertas</span>
+                <span>Responsividade</span>
+                <span>Persistência real</span>
+                <span>Testabilidade e CI</span>
+                <span>Interface em pt-BR</span>
+              </div>
+            </div>
+            <div class="trace">
+              <strong>Rastreabilidade</strong>
+              <span>requisito</span><span class="trace__line"></span>
+              <span>caso de uso</span><span class="trace__line"></span>
+              <span>endpoint</span><span class="trace__line"></span>
+              <span>teste</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Casos de uso">
+        <div class="topline">
+          <span>02 / Documentação e modelagem</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Casos de uso: <em>quem faz o quê</em> na plataforma.</h2>
+        <p class="lead">
+          Visitante e aluno têm fronteiras distintas. A autenticação é o ponto de entrada; a
+          prática é o núcleo que gera os dados de evolução.
+        </p>
+        <div class="content">
+          <div class="diagram">
+            <svg viewBox="0 0 1120 470" role="img" aria-label="Diagrama de casos de uso do DigitaCourse com os atores Visitante e Aluno">
+              <defs>
+                <marker id="arrowUseCase" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+                </marker>
+              </defs>
+
+              <rect class="boundary" x="270" y="20" width="810" height="430" rx="18" />
+              <text class="boundary-label" x="292" y="44">DIGITACOURSE • CASOS DE USO</text>
+
+              <!-- Visitante -->
+              <g transform="translate(100,120)">
+                <circle class="actor-shape" cx="0" cy="0" r="9" />
+                <path class="actor-shape" d="M0 9 V38 M-18 20 H18 M0 38 L-13 55 M0 38 L13 55" />
+                <text class="actor-label" x="0" y="76" text-anchor="middle">Visitante</text>
+              </g>
+
+              <!-- Aluno -->
+              <g transform="translate(100,330)">
+                <circle class="actor-shape" cx="0" cy="0" r="9" />
+                <path class="actor-shape" d="M0 9 V38 M-18 20 H18 M0 38 L-13 55 M0 38 L13 55" />
+                <text class="actor-label" x="0" y="76" text-anchor="middle">Aluno</text>
+              </g>
+
+              <!-- Associações Visitante -->
+              <path class="assoc" d="M120 140 L345 82" />
+              <path class="assoc" d="M120 150 L345 168" />
+
+              <!-- Associações Aluno -->
+              <path class="assoc" d="M120 350 L680 58" />
+              <path class="assoc" d="M120 355 L680 128" />
+              <path class="assoc" d="M120 360 L680 198" />
+              <path class="assoc" d="M120 365 L680 268" />
+              <path class="assoc" d="M120 370 L680 338" />
+              <path class="assoc" d="M120 375 L680 408" />
+
+              <!-- Casos de uso Visitante -->
+              <g>
+                <ellipse class="uc-shape" cx="440" cy="80" rx="95" ry="27" />
+                <text class="uc-label" x="440" y="84" text-anchor="middle">Explorar landing</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="440" cy="170" rx="95" ry="27" />
+                <text class="uc-label" x="440" y="174" text-anchor="middle">Criar conta / entrar</text>
+              </g>
+
+              <!-- Casos de uso Aluno -->
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="55" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="59" text-anchor="middle">Escolher trilha</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="125" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="129" text-anchor="middle">Praticar lição</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="195" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="199" text-anchor="middle">Acompanhar evolução</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="265" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="269" text-anchor="middle">Consultar ranking</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="335" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="339" text-anchor="middle">Gerenciar notificações</text>
+              </g>
+              <g>
+                <ellipse class="uc-shape" cx="780" cy="405" rx="100" ry="27" />
+                <text class="uc-label" x="780" y="409" text-anchor="middle">Ajustar perfil</text>
+              </g>
+
+
+              <text class="svg-muted" x="292" y="438" font-size="8.5" font-family="JetBrains Mono, monospace">12 endpoints • 15 rotas • 23 testes E2E</text>
+            </svg>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="MER">
+        <div class="topline">
+          <span>02 / Documentação e modelagem</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Modelo relacional: <em>o dado certo, no lugar certo.</em></h2>
+        <p class="lead">
+          Oito tabelas de domínio separam identidade, catálogo e histórico. Constraints e chaves
+          estrangeiras protegem a integridade no banco, não só na aplicação.
+        </p>
+        <div class="content">
+          <div class="diagram">
+            <svg viewBox="0 0 1120 470" role="img" aria-label="Modelo entidade-relacionamento com users, preferences, notifications, courses, modules, lessons, attempts e completed lessons">
+              <defs>
+                <marker id="erArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+                </marker>
+              </defs>
+
+              <!-- users -->
+              <g>
+                <rect class="er-box" x="20" y="20" width="230" height="150" rx="7" />
+                <rect class="er-head" x="20" y="20" width="230" height="24" rx="7" />
+                <rect class="er-head" x="20" y="36" width="230" height="8" />
+                <text class="er-head-text" x="30" y="36">users</text>
+                <text class="er-field" x="30" y="60"><tspan class="er-pk">PK</tspan> id uuid</text>
+                <text class="er-field" x="30" y="74">email varchar(180) unique</text>
+                <text class="er-field" x="30" y="88">name varchar(120)</text>
+                <text class="er-field" x="30" y="102">password_hash varchar(100)</text>
+                <text class="er-field" x="30" y="116">role varchar(20)</text>
+                <text class="er-field" x="30" y="130">joined_at timestamptz</text>
+              </g>
+
+              <!-- user_preferences -->
+              <g>
+                <rect class="er-box" x="20" y="200" width="230" height="125" rx="7" />
+                <rect class="er-head" x="20" y="200" width="230" height="24" rx="7" />
+                <rect class="er-head" x="20" y="216" width="230" height="8" />
+                <text class="er-head-text" x="30" y="216">user_preferences</text>
+                <text class="er-field" x="30" y="240"><tspan class="er-pk">PK</tspan> <tspan class="er-fk">FK</tspan> user_id uuid</text>
+                <text class="er-field" x="30" y="254">daily_goal_minutes 1–120</text>
+                <text class="er-field" x="30" y="268">public_profile boolean</text>
+                <text class="er-field" x="30" y="282">email_reminders boolean</text>
+                <text class="er-field" x="30" y="296">weekly_summary boolean</text>
+              </g>
+
+              <!-- notifications -->
+              <g>
+                <rect class="er-box" x="20" y="350" width="230" height="105" rx="7" />
+                <rect class="er-head" x="20" y="350" width="230" height="24" rx="7" />
+                <rect class="er-head" x="20" y="366" width="230" height="8" />
+                <text class="er-head-text" x="30" y="366">notifications</text>
+                <text class="er-field" x="30" y="390"><tspan class="er-pk">PK</tspan> id uuid</text>
+                <text class="er-field" x="30" y="404"><tspan class="er-fk">FK</tspan> user_id uuid</text>
+                <text class="er-field" x="30" y="418">title / kind / is_read</text>
+                <text class="er-field" x="30" y="432">created_at timestamptz</text>
+              </g>
+
+              <!-- courses -->
+              <g>
+                <rect class="er-box" x="330" y="20" width="230" height="140" rx="7" />
+                <rect class="er-head" x="330" y="20" width="230" height="24" rx="7" />
+                <rect class="er-head" x="330" y="36" width="230" height="8" />
+                <text class="er-head-text" x="340" y="36">courses</text>
+                <text class="er-field" x="340" y="60"><tspan class="er-pk">PK</tspan> id varchar(50)</text>
+                <text class="er-field" x="340" y="74">title / short_title</text>
+                <text class="er-field" x="340" y="88">level / tone / focus</text>
+                <text class="er-field" x="340" y="102">duration integer</text>
+                <text class="er-field" x="340" y="116">sort_order integer</text>
+              </g>
+
+              <!-- course_modules -->
+              <g>
+                <rect class="er-box" x="330" y="190" width="230" height="115" rx="7" />
+                <rect class="er-head" x="330" y="190" width="230" height="24" rx="7" />
+                <rect class="er-head" x="330" y="206" width="230" height="8" />
+                <text class="er-head-text" x="340" y="206">course_modules</text>
+                <text class="er-field" x="340" y="230"><tspan class="er-pk">PK</tspan> id varchar(50)</text>
+                <text class="er-field" x="340" y="244"><tspan class="er-fk">FK</tspan> course_id varchar(50)</text>
+                <text class="er-field" x="340" y="258">title varchar(120)</text>
+                <text class="er-field" x="340" y="272">sort_order integer</text>
+              </g>
+
+              <!-- lessons -->
+              <g>
+                <rect class="er-box" x="330" y="335" width="230" height="120" rx="7" />
+                <rect class="er-head" x="330" y="335" width="230" height="24" rx="7" />
+                <rect class="er-head" x="330" y="351" width="230" height="8" />
+                <text class="er-head-text" x="340" y="351">lessons</text>
+                <text class="er-field" x="340" y="375"><tspan class="er-pk">PK</tspan> id varchar(50)</text>
+                <text class="er-field" x="340" y="389"><tspan class="er-fk">FK</tspan> module_id varchar(50)</text>
+                <text class="er-field" x="340" y="403">title / duration / xp</text>
+                <text class="er-field" x="340" y="417">focus / lesson_text</text>
+                <text class="er-field" x="340" y="431">sort_order integer</text>
+              </g>
+
+              <!-- attempts -->
+              <g>
+                <rect class="er-box" x="790" y="20" width="250" height="165" rx="7" />
+                <rect class="er-head" x="790" y="20" width="250" height="24" rx="7" />
+                <rect class="er-head" x="790" y="36" width="250" height="8" />
+                <text class="er-head-text" x="800" y="36">attempts</text>
+                <text class="er-field" x="800" y="60"><tspan class="er-pk">PK</tspan> id uuid</text>
+                <text class="er-field" x="800" y="74"><tspan class="er-fk">FK</tspan> user_id uuid</text>
+                <text class="er-field" x="800" y="88"><tspan class="er-fk">FK</tspan> lesson_id varchar(50)</text>
+                <text class="er-field" x="800" y="102">wpm 0–400</text>
+                <text class="er-field" x="800" y="116">accuracy numeric(4,1) 0–100</text>
+                <text class="er-field" x="800" y="130">duration_seconds ≥ 1</text>
+                <text class="er-field" x="800" y="144">characters / errors / xp</text>
+                <text class="er-field" x="800" y="158">created_at timestamptz</text>
+              </g>
+
+              <!-- completed_lessons -->
+              <g>
+                <rect class="er-box" x="790" y="210" width="250" height="130" rx="7" />
+                <rect class="er-head" x="790" y="210" width="250" height="24" rx="7" />
+                <rect class="er-head" x="790" y="226" width="250" height="8" />
+                <text class="er-head-text" x="800" y="226">completed_lessons</text>
+                <text class="er-field" x="800" y="250"><tspan class="er-pk">PK</tspan> id uuid</text>
+                <text class="er-field" x="800" y="264"><tspan class="er-fk">FK</tspan> user_id uuid</text>
+                <text class="er-field" x="800" y="278"><tspan class="er-fk">FK</tspan> lesson_id varchar(50)</text>
+                <text class="er-field" x="800" y="292">completed_at timestamptz</text>
+                <text class="er-field" x="800" y="306">unique (user_id, lesson_id)</text>
+              </g>
+
+              <!-- Relationships -->
+              <path class="er-rel" d="M135 170 L135 200" />
+              <rect class="er-card" x="128" y="177" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="135" y="186" text-anchor="middle">1</text>
+              <rect class="er-card" x="128" y="187" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="135" y="196" text-anchor="middle">1</text>
+
+              <path class="er-rel" d="M135 325 L135 350" />
+              <rect class="er-card" x="128" y="329" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="135" y="338" text-anchor="middle">1</text>
+              <rect class="er-card" x="128" y="340" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="135" y="349" text-anchor="middle">N</text>
+
+              <path class="er-rel" d="M445 160 L445 190" />
+              <rect class="er-card" x="438" y="167" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="445" y="176" text-anchor="middle">1</text>
+              <rect class="er-card" x="438" y="178" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="445" y="187" text-anchor="middle">N</text>
+
+              <path class="er-rel" d="M445 305 L445 335" />
+              <rect class="er-card" x="438" y="312" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="445" y="321" text-anchor="middle">1</text>
+              <rect class="er-card" x="438" y="323" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="445" y="332" text-anchor="middle">N</text>
+
+              <!-- users 1:N attempts via top bus -->
+              <path class="er-rel" d="M135 20 L135 7 L915 7 L915 20" />
+              <rect class="er-card" x="128" y="9" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="135" y="18" text-anchor="middle">1</text>
+              <rect class="er-card" x="908" y="9" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="915" y="18" text-anchor="middle">N</text>
+
+              <!-- users 1:N completed via bottom bus -->
+              <path class="er-rel" d="M250 95 L270 95 L270 462 L915 462 L915 340" />
+              <rect class="er-card" x="258" y="88" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="265" y="97" text-anchor="middle">1</text>
+              <rect class="er-card" x="908" y="451" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="915" y="460" text-anchor="middle">N</text>
+
+              <!-- lessons 1:N attempts / completed -->
+              <path class="er-rel" d="M560 380 L790 105" />
+              <rect class="er-card" x="670" y="230" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="677" y="239" text-anchor="middle">N</text>
+              <path class="er-rel" d="M560 415 L790 300" />
+              <rect class="er-card" x="670" y="345" width="14" height="11" rx="3" />
+              <text class="er-card-text" x="677" y="354" text-anchor="middle">N</text>
+
+              <text class="er-legend" x="790" y="380">FK → ON DELETE CASCADE</text>
+              <text class="er-legend" x="790" y="394">8 tabelas + flyway_schema_history</text>
+            </svg>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Arquitetura">
+        <div class="topline">
+          <span>03 / Arquitetura e stack</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Uma arquitetura em camadas, <em>com o banco no centro da verdade.</em></h2>
+        <p class="lead">
+          O navegador fala HTTP/JSON com a API. A API concentra autenticação, regras e
+          persistência. O PostgreSQL guarda o estado que sobrevive ao reload.
+        </p>
+        <div class="content">
+          <div class="arch-wrap">
+            <div class="arch">
+              <div class="arch__col">
+                <div class="card arch__card">
+                  <span class="arch__label">Cliente</span>
+                  <h3>React + Vite</h3>
+                  <p>Landing, autenticação, área do aluno, motor de prática e métricas derivadas.</p>
+                  <div class="arch__chips">
+                    <span>React Router 7</span>
+                    <span>AppContext</span>
+                    <span>api.js</span>
+                    <span>lib/metrics</span>
+                  </div>
+                  <div class="arch__mini">
+                    <span>Rotas públicas: /, /entrar, /cadastro, /recuperar-senha</span>
+                    <span>Rotas protegidas: /app/*</span>
+                    <span>Estado: AppContext + snapshot da API</span>
+                    <span>Cálculo: WPM, sequência e conquistas</span>
+                    <span>Proteção: PublicOnlyRoute + ProtectedRoute</span>
+                    <span>HTTP: fetch com Bearer JWT</span>
+                  </div>
+                  <div class="arch__chips" style="margin-top: auto">
+                    <span>Vite proxy /api</span>
+                    <span>CSS tokens</span>
+                    <span>fontes locais</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch__link" aria-hidden="true">
+                <span>HTTP/JSON<br />Bearer JWT</span>
+              </div>
+
+              <div class="arch__col">
+                <div class="card arch__card">
+                  <span class="arch__label">API</span>
+                  <h3>Spring Boot 3.4.5</h3>
+                  <p>Java 21. Fluxo em camadas, validação declarativa e erros centralizados.</p>
+                  <div class="arch__stack">
+                    <div class="arch__layer arch__layer--accent"><strong>01</strong> JWT filter + CORS</div>
+                    <div class="arch__layer"><strong>02</strong> Controllers / DTOs</div>
+                    <div class="arch__layer"><strong>03</strong> Services + regras</div>
+                    <div class="arch__layer"><strong>04</strong> Repositories / JPA</div>
+                    <div class="arch__layer"><strong>05</strong> Flyway migrations</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch__link" aria-hidden="true">
+                <span>JDBC<br />HikariCP</span>
+              </div>
+
+              <div class="arch__col">
+                <div class="card arch__card">
+                  <span class="arch__label">Dados</span>
+                  <h3>PostgreSQL 17</h3>
+                  <p>Schema versionado, constraints, FKs e seed idempotente do catálogo.</p>
+                  <div class="arch__db-grid">
+                    <span>users</span>
+                    <span>user_preferences</span>
+                    <span>courses</span>
+                    <span>course_modules</span>
+                    <span>lessons</span>
+                    <span>attempts</span>
+                    <span>completed_lessons</span>
+                    <span>notifications</span>
+                  </div>
+                  <div class="arch__mini">
+                    <span>PK/FK em todas as relações</span>
+                    <span>CHECK em meta, WPM e precisão</span>
+                    <span>UNIQUE em e-mail e conclusão</span>
+                    <span>CASCADE no histórico e preferências</span>
+                  </div>
+                  <div class="arch__chips" style="margin-top: auto">
+                    <span>Flyway V1 + V2</span>
+                    <span>ddl-auto=validate</span>
+                    <span>ON DELETE CASCADE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch__ci">
+              <span class="arch__ci-label">GitHub Actions</span>
+              <div class="arch__ci-items">
+                <span>backend: mvn test</span>
+                <span>frontend: test + lint + build</span>
+                <span>E2E: 11 fluxos</span>
+                <span>a11y: 12 testes</span>
+                <span>artefatos: relatórios e traces</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Stack e justificativas">
+        <div class="topline">
+          <span>03 / Arquitetura e stack</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Stack escolhida com <em>critério — e custo explícito.</em></h2>
+        <p class="lead">
+          Cada decisão resolve um problema do projeto e cria uma contrapartida. A apresentação
+          da stack é uma justificativa, não um inventário de tecnologias.
+        </p>
+        <div class="content">
+          <div class="stack-grid">
+            <article class="card stack-card">
+              <span class="stack-card__tag">Front-end</span>
+              <h3>React 18 + Vite 8</h3>
+              <p>Componentização, rotas protegidas, build rápido e feedback imediato no navegador.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> 15 rotas no React Router</div>
+              <div class="stack-card__cost"><strong>Custo</strong> SPA exige fallback de servidor no deploy.</div>
+            </article>
+            <article class="card stack-card">
+              <span class="stack-card__tag">Interface</span>
+              <h3>CSS puro + design tokens</h3>
+              <p>Controle total da identidade visual, menos dependências e fontes self-hosted.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> 33 varreduras em 15 rotas</div>
+              <div class="stack-card__cost"><strong>Custo</strong> Mais disciplina manual de consistência.</div>
+            </article>
+            <article class="card stack-card">
+              <span class="stack-card__tag">Back-end</span>
+              <h3>Java 21 + Spring Boot</h3>
+              <p>Camadas explícitas, validação, segurança, JPA e ecossistema maduro de testes.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> 24 testes de integração</div>
+              <div class="stack-card__cost"><strong>Custo</strong> Mais cerimônia que um runtime minimalista.</div>
+            </article>
+            <article class="card stack-card">
+              <span class="stack-card__tag">Dados</span>
+              <h3>PostgreSQL 17 + Flyway</h3>
+              <p>Modelo relacional, constraints fortes e schema reproduzível por migração.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> 8 tabelas + 2 migrations</div>
+              <div class="stack-card__cost"><strong>Custo</strong> Exige operação de banco e disciplina de migração.</div>
+            </article>
+            <article class="card stack-card">
+              <span class="stack-card__tag">Segurança</span>
+              <h3>JWT + BCrypt</h3>
+              <p>Sessão stateless, hash de senha com custo e filtro de autenticação por requisição.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> JWT filter + BCrypt em cada login</div>
+              <div class="stack-card__cost"><strong>Custo</strong> Token no localStorage é dívida conhecida (Entrega 07).</div>
+            </article>
+            <article class="card stack-card">
+              <span class="stack-card__tag">Qualidade</span>
+              <h3>Vitest + Playwright + axe</h3>
+              <p>Testes de componente, fluxos reais em Chromium e auditoria automatizada de acessibilidade.</p>
+              <div class="stack-card__proof"><strong>No projeto</strong> 23 E2E + 46 componentes</div>
+              <div class="stack-card__cost"><strong>Custo</strong> E2E exige banco, JDK e Maven no ambiente.</div>
+            </article>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Decisões de engenharia">
+        <div class="topline">
+          <span>03 / Arquitetura e stack</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Quatro decisões que <em>sustentam a PoC.</em></h2>
+        <p class="lead">
+          O que parece detalhe de implementação é o que garante consistência entre banco, API e
+          interface — e o que permite evoluir sem reescrever.
+        </p>
+        <div class="content">
+          <div class="decision-grid">
+            <article class="card decision">
+              <div class="decision__top"><span class="num">01</span><h3>Flyway é a fonte da verdade</h3></div>
+              <p>O schema nasce de migrações versionadas; o Hibernate apenas valida. Nada de alteração automática silenciosa.</p>
+              <div class="decision__trace"><strong>Onde</strong> <span class="mono">V1__schema.sql</span> + <span class="mono">V2__seed_catalog.sql</span></div>
+              <div class="decision__cost"><strong>Custo</strong> Toda mudança de banco exige nova migration.</div>
+            </article>
+            <article class="card decision">
+              <div class="decision__top"><span class="num">02</span><h3>JWT stateless + BCrypt</h3></div>
+              <p>Login devolve token assinado e snapshot. A senha nunca é devolvida; o hash tem custo.</p>
+              <div class="decision__trace"><strong>Onde</strong> <span class="mono">SecurityFilter</span> + <span class="mono">AuthService</span></div>
+              <div class="decision__cost"><strong>Custo</strong> Sem refresh/revogação nesta fase; token no localStorage.</div>
+            </article>
+            <article class="card decision">
+              <div class="decision__top"><span class="num">03</span><h3>Snapshot da conta</h3></div>
+              <p>Uma resposta consistente reúne conta, preferências, tentativas, conclusões e notificações para a UI.</p>
+              <div class="decision__trace"><strong>Onde</strong> <span class="mono">GET /api/me</span> → <span class="mono">AccountService</span></div>
+              <div class="decision__cost"><strong>Custo</strong> O payload cresce com o histórico (Entrega 15).</div>
+            </article>
+            <article class="card decision">
+              <div class="decision__top"><span class="num">04</span><h3>Métricas derivadas no cliente</h3></div>
+              <p>O servidor guarda fatos (tentativas e conclusões); o cliente calcula WPM, sequência, conquistas e visões.</p>
+              <div class="decision__trace"><strong>Onde</strong> <span class="mono">frontend/src/lib/metrics.js</span></div>
+              <div class="decision__cost"><strong>Custo</strong> Ranking e gamificação ainda não são anti-fraude (Entrega 19).</div>
+            </article>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="PoC: uma requisição real">
+        <div class="topline">
+          <span>04 / Prova de conceito</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>A PoC em uma requisição: <em>do clique ao PostgreSQL.</em></h2>
+        <p class="lead">
+          Não há mock no caminho. O login valida o hash no banco, assina um JWT e devolve o
+          snapshot; as chamadas seguintes passam pelo filtro e leem o estado persistido.
+        </p>
+        <div class="content">
+          <div class="poc-wrap">
+            <div class="sequence">
+              <svg viewBox="0 0 1120 400" role="img" aria-label="Diagrama de sequência do login e de uma requisição autenticada entre navegador, API e PostgreSQL">
+                <defs>
+                  <marker id="seqArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+                  </marker>
+                  <marker id="seqArrowReturn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a5a00" />
+                  </marker>
+                </defs>
+
+                <rect class="seq-actor" x="40" y="10" width="210" height="32" rx="8" />
+                <text class="seq-actor-text" x="145" y="30" text-anchor="middle">NAVEGADOR</text>
+                <rect class="seq-actor" x="455" y="10" width="210" height="32" rx="8" />
+                <text class="seq-actor-text" x="560" y="30" text-anchor="middle">API SPRING BOOT</text>
+                <rect class="seq-actor" x="865" y="10" width="210" height="32" rx="8" />
+                <text class="seq-actor-text" x="970" y="30" text-anchor="middle">POSTGRESQL 17</text>
+
+                <line class="seq-life" x1="145" y1="42" x2="145" y2="390" />
+                <line class="seq-life" x1="560" y1="42" x2="560" y2="390" />
+                <line class="seq-life" x1="970" y1="42" x2="970" y2="390" />
+
+                <!-- 1 login -->
+                <line class="seq-msg" x1="145" y1="82" x2="550" y2="82" marker-end="url(#seqArrow)" />
+                <text class="seq-label--mono" x="347" y="76" text-anchor="middle">POST /api/auth/login</text>
+                <text class="seq-label" x="347" y="95" text-anchor="middle">email + senha</text>
+
+                <!-- 2 select -->
+                <line class="seq-msg" x1="560" y1="122" x2="960" y2="122" marker-end="url(#seqArrow)" />
+                <text class="seq-label--mono" x="760" y="116" text-anchor="middle">SELECT user WHERE email</text>
+
+                <!-- 3 hash -->
+                <line class="seq-msg seq-msg--return" x1="960" y1="158" x2="570" y2="158" marker-end="url(#seqArrowReturn)" />
+                <text class="seq-label" x="760" y="152" text-anchor="middle">password_hash</text>
+
+                <!-- 4 crypto note -->
+                <rect class="seq-note" x="465" y="178" width="190" height="27" rx="6" />
+                <text class="seq-note-text" x="560" y="195" text-anchor="middle">BCrypt.matches + JWT.sign</text>
+
+                <!-- 5 response -->
+                <line class="seq-msg seq-msg--return" x1="550" y1="238" x2="155" y2="238" marker-end="url(#seqArrowReturn)" />
+                <text class="seq-label--mono" x="347" y="232" text-anchor="middle">200 { token, account }</text>
+
+                <!-- 6 me -->
+                <line class="seq-msg" x1="145" y1="292" x2="550" y2="292" marker-end="url(#seqArrow)" />
+                <text class="seq-label--mono" x="347" y="286" text-anchor="middle">GET /api/me + Bearer</text>
+                <text class="seq-label" x="347" y="305" text-anchor="middle">JWT filter valida assinatura</text>
+
+                <!-- 7 query -->
+                <line class="seq-msg" x1="560" y1="335" x2="960" y2="335" marker-end="url(#seqArrow)" />
+                <text class="seq-label--mono" x="760" y="329" text-anchor="middle">AccountService → SELECT</text>
+
+                <!-- 8 response -->
+                <line class="seq-msg seq-msg--return" x1="550" y1="372" x2="155" y2="372" marker-end="url(#seqArrowReturn)" />
+                <text class="seq-label--mono" x="347" y="366" text-anchor="middle">200 snapshot atualizado</text>
+
+                <text class="seq-label" x="145" y="390" text-anchor="middle" font-size="8">AUTENTICAÇÃO</text>
+                <text class="seq-label" x="347" y="390" text-anchor="middle" font-size="8">REQUISIÇÃO AUTENTICADA</text>
+              </svg>
+            </div>
+            <div class="poc-evidence">
+              <div class="poc-evidence__item"><code>POST /auth/login</code><span>JWT + account</span></div>
+              <div class="poc-evidence__item"><code>POST /lessons/.../attempts</code><span>201 + conclusão</span></div>
+              <div class="poc-evidence__item"><code>GET /health</code><span>status ok + PostgreSQL</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="PoC: evidências">
+        <div class="topline">
+          <span>04 / Prova de conceito</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>O que a PoC entrega <em>na prática.</em></h2>
+        <p class="lead">
+          Telas reais, API real e PostgreSQL real. A conta demo permite repetir a jornada sem
+          montar dados manualmente.
+        </p>
+        <div class="content">
+          <div class="evidence-wrap">
+            <div class="evidence">
+              <div class="evidence__hero">
+                <div class="shot">
+                  <img
+                    src="../assets/etapa-03/03-dashboard.png"
+                    alt="Painel do aluno com próxima lição, meta diária, estatísticas e gráfico"
+                  />
+                </div>
+                <span class="evidence__caption">Painel • dados persistidos</span>
+              </div>
+              <div class="evidence__side">
+                <div class="shot">
+                  <img
+                    src="../assets/etapa-03/08-pratica.png"
+                    alt="Prática de digitação com feedback em tempo real"
+                  />
+                </div>
+                <div class="shot">
+                  <img
+                    src="../assets/etapa-03/10-progresso.png"
+                    alt="Tela de progresso com gráfico de evolução e histórico de tentativas"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="evidence__stats">
+              <div class="evidence__stat"><strong>8</strong><small>tabelas de domínio</small></div>
+              <div class="evidence__stat"><strong>12</strong><small>endpoints principais</small></div>
+              <div class="evidence__stat"><strong>3</strong><small>trilhas no catálogo</small></div>
+              <div class="evidence__stat"><strong>12</strong><small>lições seedadas</small></div>
+              <div class="evidence__stat"><strong>24</strong><small>testes de API</small></div>
+              <div class="evidence__stat"><strong>23</strong><small>testes E2E</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Qualidade e acessibilidade">
+        <div class="topline">
+          <span>05 / Realizado</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Qualidade não é etapa final: <em>é o processo.</em></h2>
+        <p class="lead">
+          A pirâmide cobre regras, componentes e fluxos reais. A acessibilidade entra como
+          requisito de produto — não como checklist de última hora.
+        </p>
+        <div class="content">
+          <div class="quality">
+            <div class="quality__left">
+              <div class="pyramid" aria-label="Pirâmide de testes: 23 E2E, 46 componentes, 24 testes de API">
+                <div class="pyramid__layer"><strong>23</strong><span>E2E<br />11 fluxos + 12 a11y</span></div>
+                <div class="pyramid__layer"><strong>46</strong><span>componentes<br />Vitest + RTL</span></div>
+                <div class="pyramid__layer"><strong>24</strong><span>API<br />MockMvc + PostgreSQL</span></div>
+              </div>
+              <p class="quality__caption">
+                Testes de API usam PostgreSQL real; E2E usa API e banco reais. O banco de teste é
+                recriado e a conta demo é restaurada.
+              </p>
+            </div>
+            <div class="quality__right">
+              <article class="card card--flat quality__card">
+                <strong>33</strong>
+                <h3>varreduras axe</h3>
+                <p>15 rotas, desktop e mobile, incluindo estados abertos e erros de formulário.</p>
+                <div class="quality__card-foot">npm run test:a11y</div>
+              </article>
+              <article class="card card--flat quality__card">
+                <strong>0</strong>
+                <h3>critical / serious</h3>
+                <p>Nenhuma violação bloqueante nas execuções registradas; moderate/minor ficam visíveis.</p>
+                <div class="quality__card-foot">gate: critical + serious</div>
+              </article>
+              <article class="card card--flat quality__card">
+                <strong>4</strong>
+                <h3>jobs de CI</h3>
+                <p>Backend, front-end, E2E e acessibilidade; lint, formato e build no job de qualidade.</p>
+                <div class="quality__card-foot">.github/workflows/ci.yml</div>
+              </article>
+              <article class="card card--flat quality__card">
+                <strong>12</strong>
+                <h3>testes de acessibilidade</h3>
+                <p>Teclado, foco, menu, notificações, erros, contraste e movimento reduzido.</p>
+                <div class="quality__card-foot">playwright --project=accessibility</div>
+              </article>
+            </div>
+          </div>
+          <div class="quality__gate">
+            <strong>Gate:</strong> violações <b>critical</b> ou <b>serious</b> bloqueiam o check. O
+            roteiro manual com NVDA/VoiceOver está documentado e permanece como validação humana pendente.
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Gestão e versionamento">
+        <div class="topline">
+          <span>05 / Realizado</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>O projeto se explica <em>antes da arguição.</em></h2>
+        <p class="lead">
+          README, documentação por etapa, guia de contribuição e CI formam o contrato de entrada
+          para qualquer pessoa que abrir o repositório.
+        </p>
+        <div class="content">
+          <div class="version">
+            <div class="version__left">
+              <article class="card version__card">
+                <span class="num">01</span>
+                <div>
+                  <h3>README como porta de entrada</h3>
+                  <p>O que é, o que faz, stack, como rodar, o que já existe e o que ainda não existe.</p>
+                  <span class="version__evidence">README.md</span>
+                </div>
+              </article>
+              <article class="card version__card">
+                <span class="num">02</span>
+                <div>
+                  <h3>Documentação rastreável</h3>
+                  <p>Etapas 01–03, Entregas 01–05, critérios de aceite, decisões, limitações e roteiro de acessibilidade.</p>
+                  <span class="version__evidence">docs/etapas/ • docs/entregas/</span>
+                </div>
+              </article>
+              <article class="card version__card">
+                <span class="num">03</span>
+                <div>
+                  <h3>Fluxo e automação</h3>
+                  <p>CONTRIBUTING, Conventional Commits, PR, quatro checks de CI e artefatos de falha.</p>
+                  <span class="version__evidence">CONTRIBUTING.md • .github/workflows/ci.yml</span>
+                </div>
+              </article>
+            </div>
+            <div class="version__right">
+              <div class="card card--flat commit-graph">
+                <h3>Histórico do repositório</h3>
+                <div class="commit-graph__dates"><span>19/11</span><span>21/11</span><span>24/11</span><span>27/11</span><span>30/11</span></div>
+                <div class="commit-graph__track"></div>
+                <div class="commit-graph__labels">
+                  <span>landing</span><span>área do aluno</span><span>API + banco</span><span>entregas 01–04</span><span>entrega 05</span>
+                </div>
+              </div>
+              <div class="version__callout">
+                <strong>Ponto de melhoria assumido</strong>
+                Os primeiros commits têm mensagens genéricas. A partir da Entrega 02, o guia adota
+                Conventional Commits e revisão por PR; a proteção da <span class="mono">main</span> ainda
+                precisa ser ativada no GitHub.
+              </div>
+              <div class="card card--flat version__checks">
+                <h3>Antes do merge</h3>
+                <div class="version__checks-grid">
+                  <span>Backend</span>
+                  <span>Front-end</span>
+                  <span>E2E</span>
+                  <span>Acessibilidade</span>
+                </div>
+                <p>Quatro checks verdes • squash and merge • branch excluída</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="O que foi feito">
+        <div class="topline">
+          <span>05 / Realizado</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>De uma landing page a uma <em>PoC full-stack testável.</em></h2>
+        <p class="lead">
+          A evolução foi incremental: primeiro a experiência, depois a persistência, depois a
+          qualidade. Cada etapa deixou documentação e critério de aceite.
+        </p>
+        <div class="content">
+          <div class="timeline-wrap">
+            <div class="timeline">
+              <div class="timeline__item">
+                <span class="timeline__dot"></span>
+                <span class="timeline__date">19/11</span>
+                <span class="timeline__title">Etapa 01</span>
+                <span class="timeline__text">Landing page responsiva, identidade visual e base React.</span>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot"></span>
+                <span class="timeline__date">20–21/11</span>
+                <span class="timeline__title">Etapas 02 e 03</span>
+                <span class="timeline__text">Área do aluno, autenticação real, API Spring Boot e PostgreSQL.</span>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot"></span>
+                <span class="timeline__date">23/11</span>
+                <span class="timeline__title">Entrega 01</span>
+                <span class="timeline__text">24 testes de integração da API com banco dedicado.</span>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot"></span>
+                <span class="timeline__date">24–25/11</span>
+                <span class="timeline__title">Entregas 02 e 03</span>
+                <span class="timeline__text">Git, CI, lint, formatação e build sob verificação.</span>
+              </div>
+              <div class="timeline__item">
+                <span class="timeline__dot"></span>
+                <span class="timeline__date">26–30/11</span>
+                <span class="timeline__title">Entregas 04 e 05</span>
+                <span class="timeline__text">46 testes de componente, 23 E2E e auditoria de acessibilidade.</span>
+              </div>
+            </div>
+            <div class="timeline__state">
+              <div>
+                <h3>Estado atual do produto</h3>
+                <p>Etapa 03 e Entregas 01–05 concluídas localmente; 06–20 planejadas.</p>
+              </div>
+              <div class="timeline__badges">
+                <span>3 trilhas</span>
+                <span>6 módulos</span>
+                <span>12 lições</span>
+                <span>8 tabelas</span>
+                <span>12 endpoints</span>
+                <span>23 E2E</span>
+              </div>
+            </div>
+            <div class="timeline__lessons">
+              <div><strong>01</strong><span>Testes entraram antes da próxima feature.</span></div>
+              <div><strong>02</strong><span>Cada entrega gerou documento e critério de aceite.</span></div>
+              <div><strong>03</strong><span>Limitações viraram backlog, não omissão.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Próximos passos">
+        <div class="topline">
+          <span>05 / Realizado</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>O que vem depois: <em>prioridade por risco.</em></h2>
+        <p class="lead">
+          O roadmap tem 20 entregas. As cinco primeiras fecharam a fundação de qualidade; as
+          próximas atacam segurança, operação e autonomia do produto.
+        </p>
+        <div class="content">
+          <div class="roadmap">
+            <article class="card roadmap__col">
+              <div class="roadmap__head">
+                <h3>Segurança e identidade</h3>
+                <span class="roadmap__range">06–11</span>
+              </div>
+              <div class="roadmap__list">
+                <div class="roadmap__item"><span><b>06</b> Contrato OpenAPI e documentação viva.</span></div>
+                <div class="roadmap__item"><span><b>07</b> Sessão: refresh, revogação e cookie seguro.</span></div>
+                <div class="roadmap__item"><span><b>08</b> Rate limiting e proteção contra abuso.</span></div>
+                <div class="roadmap__item"><span><b>09</b> Verificação de e-mail e recuperação real.</span></div>
+                <div class="roadmap__item"><span><b>10–11</b> LGPD, segredos e proteção da demo.</span></div>
+              </div>
+              <div class="roadmap__outcome"><strong>Resultado</strong> Sessão revogável, API documentada e demo protegida.</div>
+              <div class="roadmap__priority"><strong>Primeiro</strong> reduzir risco antes de expor o produto.</div>
+            </article>
+
+            <article class="card roadmap__col">
+              <div class="roadmap__head">
+                <h3>Operação e confiabilidade</h3>
+                <span class="roadmap__range">12–14</span>
+              </div>
+              <div class="roadmap__list">
+                <div class="roadmap__item"><span><b>12</b> Logs estruturados, métricas e health operacional.</span></div>
+                <div class="roadmap__item"><span><b>13</b> Empacotamento e publicação reproduzível.</span></div>
+                <div class="roadmap__item"><span><b>14</b> Backup, restauração e retenção de dados.</span></div>
+              </div>
+              <div class="roadmap__outcome"><strong>Resultado</strong> Deploy reproduzível, logs e restauração testada.</div>
+              <div class="roadmap__priority"><strong>Depois</strong> tornar a PoC operável e recuperável.</div>
+            </article>
+
+            <article class="card roadmap__col">
+              <div class="roadmap__head">
+                <h3>Produto, dados e administração</h3>
+                <span class="roadmap__range">15–20</span>
+              </div>
+              <div class="roadmap__list">
+                <div class="roadmap__item"><span><b>15</b> Histórico paginado e performance.</span></div>
+                <div class="roadmap__item"><span><b>16–18</b> RBAC, administração de conteúdo e alunos.</span></div>
+                <div class="roadmap__item"><span><b>19</b> Ranking real e gamificação no servidor.</span></div>
+                <div class="roadmap__item"><span><b>20</b> Notificações por e-mail e preferências.</span></div>
+              </div>
+              <div class="roadmap__outcome"><strong>Resultado</strong> Admin com RBAC e ranking confiável.</div>
+              <div class="roadmap__priority"><strong>Por último</strong> ampliar escopo com base segura.</div>
+            </article>
+          </div>
+          <div class="roadmap-note">
+            <span><strong>5 de 20</strong> concluídas</span>
+            <span><strong>Critério</strong> risco → dependência → valor</span>
+            <span><strong>Próxima</strong> 06 — contrato OpenAPI</span>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide" data-title="Limites e postura de engenharia">
+        <div class="topline">
+          <span>05 / Realizado</span>
+          <span class="topline__brand"><span class="keycap-mini">D</span> DigitaCourse</span>
+        </div>
+        <h2>Maturidade é saber <em>o que ainda falta — e por quê.</em></h2>
+        <p class="lead">
+          A PoC é deliberadamente incompleta. Os limites abaixo estão documentados, priorizados e
+          ligados a entregas do roadmap — não escondidos atrás de uma demo.
+        </p>
+        <div class="content">
+          <div class="limits">
+            <article class="card limit">
+              <div class="limit__head"><span class="num">01</span><h3>JWT no localStorage</h3></div>
+              <p>Token de longa duração, sem refresh ou revogação. Um token vazado continua válido até expirar.</p>
+              <div class="limit__impact"><strong>Impacto</strong> acesso indevido até a expiração</div>
+              <div class="limit__next"><strong>Próximo</strong> Entrega 07: rotação, expiração curta e cookie seguro.</div>
+            </article>
+            <article class="card limit">
+              <div class="limit__head"><span class="num">02</span><h3>Restauração da demo pública</h3></div>
+              <p>Atalho de desenvolvimento que precisa ser restrito por ambiente ou removido em produção.</p>
+              <div class="limit__impact"><strong>Impacto</strong> estado da demo pode ser resetado por terceiros</div>
+              <div class="limit__next"><strong>Próximo</strong> Entrega 11: segredos, perfis e proteção da demo.</div>
+            </article>
+            <article class="card limit">
+              <div class="limit__head"><span class="num">03</span><h3>Ranking calculado no cliente</h3></div>
+              <p>Os números são coerentes para a demo, mas não há anti-fraude nem fonte única no servidor.</p>
+              <div class="limit__impact"><strong>Impacto</strong> números podem ser manipulados sem detecção</div>
+              <div class="limit__next"><strong>Próximo</strong> Entrega 19: ranking real e gamificação no servidor.</div>
+            </article>
+            <article class="card limit">
+              <div class="limit__head"><span class="num">04</span><h3>Sem deploy público</h3></div>
+              <p>Ambiente local com PostgreSQL, JDK e Maven. Não há HTTPS, fallback de SPA ou pipeline de publicação.</p>
+              <div class="limit__impact"><strong>Impacto</strong> produto não é acessível fora da máquina local</div>
+              <div class="limit__next"><strong>Próximo</strong> Entrega 13: empacotamento e publicação reproduzível.</div>
+            </article>
+          </div>
+          <div class="limits__note">
+            <span class="section-note">A decisão de não esconder dívidas técnicas é parte da postura de engenharia: cada limite tem dono, risco e próximo passo.</span>
+          </div>
+        </div>
+        <div class="footer"><span>DigitaCourse • Avaliação de projeto</span><span class="page"></span></div>
+      </section>
+
+      <section class="slide slide--dark slide--closing" data-title="Fechamento">
+        <div class="closing">
+          <div class="closing__brand"><span class="keycap">D</span> DigitaCourse</div>
+          <h2>Construir, medir<br />e <em>defender.</em></h2>
+          <p class="closing__lead">
+            O DigitaCourse saiu da ideia e chegou a uma aplicação full-stack com banco real,
+            autenticação, testes e documentação. O próximo passo é endurecer o que já existe —
+            com a mesma clareza de escopo.
+          </p>
+          <div class="closing__grid">
+            <div class="closing__item">
+              <strong>Produto</strong>
+              <span>Jornada completa: trilha, prática, feedback e evolução.</span>
+            </div>
+            <div class="closing__item">
+              <strong>Engenharia</strong>
+              <span>Decisões justificadas, banco versionado e limites explícitos.</span>
+            </div>
+            <div class="closing__item">
+              <strong>Qualidade</strong>
+              <span>Testes em três camadas, CI e acessibilidade como requisito.</span>
+            </div>
+          </div>
+          <div class="closing__bottom">
+            <span class="closing__thanks">Obrigado. Perguntas?</span>
+            <span class="closing__demo">
+              Demo: <strong>/entrar</strong> • conta de demonstração<br />
+              Código: <strong>github.com/leonarddoserafim/DC-DigitaCourse</strong>
+            </span>
+          </div>
+        </div>
+        <span class="closing__key" aria-hidden="true">?</span>
+      </section>
+
+      <!-- SLIDES_CONTINUE -->
+    </main>
+
+    <div class="hud" aria-label="Controles da apresentação">
+      <button type="button" id="prev" aria-label="Slide anterior">←</button>
+      <span class="hud__counter" id="counter">01 / 18</span>
+      <button type="button" id="next" aria-label="Próximo slide">→</button>
+      <button type="button" id="overviewButton" aria-label="Abrir visão geral">☰</button>
+      <button type="button" id="helpButton" aria-label="Abrir ajuda">?</button>
+    </div>
+
+    <div class="overlay" id="overview" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="overlay__panel">
+        <div class="overlay__head">
+          <h3 id="overviewTitle">Visão geral</h3>
+          <button type="button" class="overlay__close" data-close="overview" aria-label="Fechar visão geral">×</button>
+        </div>
+        <div class="overview-grid" id="overviewGrid"></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="overlay__panel">
+        <div class="overlay__head">
+          <h3 id="helpTitle">Atalhos</h3>
+          <button type="button" class="overlay__close" data-close="help" aria-label="Fechar ajuda">×</button>
+        </div>
+        <div class="help-list">
+          <p><kbd>→</kbd> / <kbd>Espaço</kbd> próximo slide</p>
+          <p><kbd>←</kbd> slide anterior</p>
+          <p><kbd>Home</kbd> / <kbd>End</kbd> primeiro / último slide</p>
+          <p><kbd>O</kbd> visão geral &nbsp; <kbd>?</kbd> ajuda</p>
+          <p><kbd>F</kbd> tela cheia &nbsp; <kbd>Esc</kbd> fechar painéis</p>
+          <p>Para PDF: use <kbd>Ctrl</kbd> + <kbd>P</kbd> ou o script <span class="mono">gerar-pdf.mjs</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+    <script src="deck.js"></script>
+  </body>
+</html>

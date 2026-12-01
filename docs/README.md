@@ -44,6 +44,11 @@ docs/
 │   ├── etapa-01-pagina-inicial.md
 │   ├── etapa-02-area-do-aluno.md
 │   └── etapa-03-banco-de-dados.md
+├── apresentacao/
+│   ├── index.html        # Deck navegável de 18 slides
+│   ├── digitacourse-apresentacao.pdf
+│   ├── roteiro-arguicao.md
+│   └── README.md
 └── README.md
 ```
 
@@ -58,6 +63,10 @@ Cada etapa e cada entrega de evolução devem registrar, no mínimo:
 - validações realizadas;
 - limitações, provisões e próximos passos;
 - critérios de aceite, quando aplicável.
+
+## Apresentação
+
+O material de avaliação do projeto está em [`apresentacao/`](apresentacao/README.md): deck navegável de 18 slides, PDF de contingência e roteiro de arguição. Para abrir, use `apresentacao/index.html`; não precisa de servidor.
 
 ## Contexto do produto
 
