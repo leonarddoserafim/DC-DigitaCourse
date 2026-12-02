@@ -1,0 +1,66 @@
+# Hospedagem temporária no Render (plano free).
+# Passo a passo: docs/hospedagem.md
+#
+# Se o Render criar URLs diferentes de digitacourse-api.onrender.com e
+# digitacourse-web.onrender.com, atualize os dois valores marcados abaixo.
+
+databases:
+  - name: digitacourse-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+    databaseName: digitacourse
+    user: digitacourse
+
+services:
+  - type: web
+    name: digitacourse-api
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DIGITACOURSE_DB_HOST
+        fromDatabase:
+          name: digitacourse-db
+          property: host
+      - key: DIGITACOURSE_DB_PORT
+        fromDatabase:
+          name: digitacourse-db
+          property: port
+      - key: DIGITACOURSE_DB_NAME
+        fromDatabase:
+          name: digitacourse-db
+          property: database
+      - key: DIGITACOURSE_DB_USER
+        fromDatabase:
+          name: digitacourse-db
+          property: user
+      - key: DIGITACOURSE_DB_PASSWORD
+        fromDatabase:
+          name: digitacourse-db
+          property: password
+      - key: DIGITACOURSE_JWT_SECRET
+        generateValue: true
+      - key: DIGITACOURSE_CORS_ALLOWED_ORIGINS
+        value: https://digitacourse-web.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173 # ajuste se a URL do site mudar
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx256m -XX:+UseSerialGC
+
+  - type: web
+    name: digitacourse-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_URL
+        value: https://digitacourse-api.onrender.com/api # ajuste se a URL da API mudar
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

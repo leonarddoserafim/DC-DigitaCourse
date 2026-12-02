@@ -49,6 +49,7 @@ docs/
 │   ├── digitacourse-apresentacao.pdf
 │   ├── roteiro-arguicao.md
 │   └── README.md
+├── hospedagem.md         # Receita de deploy temporário no Render
 └── README.md
 ```
 
@@ -67,6 +68,10 @@ Cada etapa e cada entrega de evolução devem registrar, no mínimo:
 ## Apresentação
 
 O material de avaliação do projeto está em [`apresentacao/`](apresentacao/README.md): deck navegável de 18 slides, PDF de contingência e roteiro de arguição. Para abrir, use `apresentacao/index.html`; não precisa de servidor.
+
+## Hospedagem temporária
+
+A receita para publicar front-end, API e PostgreSQL no plano free do Render está em [`hospedagem.md`](hospedagem.md). O `render.yaml` e o `backend/Dockerfile` já deixam o deploy pronto; é preciso ter o repositório no GitHub e uma conta no Render.
 
 ## Contexto do produto
 

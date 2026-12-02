@@ -82,3 +82,7 @@ O DigitaCourse organiza a prática de digitação em uma jornada guiada. O aluno
 - Certificação WCAG completa.
 - Testes com todos os leitores de tela e navegadores do mercado; a automação usa Chromium.
 - Aplicativo mobile nativo.
+
+## Hospedagem temporária
+
+A receita para publicar front-end, API e PostgreSQL no plano free do Render está em [`docs/hospedagem.md`](docs/hospedagem.md). O `render.yaml` e o `backend/Dockerfile` já estão no repositório; o deploy depende de uma conta no Render e do push para o GitHub.
