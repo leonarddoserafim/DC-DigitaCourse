@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Roadmap ativo — Entrega 05 concluída localmente |
-| **Data** | 26–29/11/2026 |
+| **Status** | Roadmap ativo — Entregas 01 a 11 concluídas localmente |
+| **Data** | 26/11–03/12/2026 |
 | **Base** | Etapa 03 — API Spring Boot + PostgreSQL |
 | **Escopo** | 20 entregas de evolução de código e software |
 | **Idioma** | Português (pt-BR) |
@@ -21,7 +21,7 @@ Regras de condução:
 - O status deste roadmap é atualizado a cada entrega concluída.
 - A ordem recomendada respeita dependências técnicas, mas o usuário pode antecipar qualquer entrega.
 - A identidade visual, a experiência em pt-BR e os fluxos já validados devem ser preservados.
-- A área administrativa e o envio real de e-mail agora fazem parte do roadmap, mas continuam **não implementados** nesta rodada.
+- A área administrativa e o envio real de e-mail fazem parte do roadmap. O envio transacional foi implementado na Entrega 09; a administração continua **não implementada** nesta rodada.
 
 Legenda de status:
 
@@ -52,6 +52,12 @@ Legenda de status:
 - **Entrega 03:** ESLint, Prettier e `.editorconfig` no front-end, baseline corrigido e lint/formatação verificados na CI.
 - **Entrega 04:** 46 testes de componente com Vitest e React Testing Library, 11 testes E2E com Playwright, banco PostgreSQL dedicado e job de E2E na CI.
 - **Entrega 05:** auditoria axe-core em 15 rotas e 33 varreduras, 12 testes de acessibilidade, correções de teclado, foco, contraste e erros, roteiro manual com NVDA/VoiceOver e job de acessibilidade na CI.
+- **Entrega 06:** OpenAPI 3.1 com 25 caminhos, Swagger em dev/test, erros comuns documentados e contrato estático em `docs/api/`.
+- **Entrega 07:** access JWT de 15 minutos, refresh rotativo com detecção de reuso, sessões revogáveis, logout no servidor e renovação automática no front-end.
+- **Entrega 08:** rate limiting por IP e por conta, backoff progressivo de login, `429` com `Retry-After` e leitura segura de IP atrás de proxy.
+- **Entrega 09:** verificação de e-mail, recuperação de senha, tokens de uso único, caixa local em dev/test e envio SMTP opcional.
+- **Entrega 10:** troca de senha/e-mail, exclusão de conta, exportação JSON, consentimentos versionados, auditoria e página de privacidade.
+- **Entrega 11:** perfis `dev`/`test`/`prod`, validação com falha rápida, demo protegida, `.env.example` e Render com perfil de produção.
 
 ### 2.2 Matriz de gaps
 
@@ -61,21 +67,21 @@ Legenda de status:
 | Versionamento e CI | Repositório e pipeline criados; execução remota e branch protection dependem de publicação | Ainda não há gate efetivo de merge no GitHub | 02 |
 | Qualidade do front-end | ESLint, Prettier, testes de componente, E2E e auditoria automatizada de acessibilidade implementados | Regressões de estilo, utilitários, fluxos críticos e barreiras críticas/sérias agora são detectadas | 03, 04, 05 |
 | Acessibilidade | Auditoria axe, testes de teclado e roteiro manual implementados; execução real com leitor de tela permanece pendente | Barreiras automatizáveis e de teclado não regridem; cobertura assistiva real ainda depende de validação humana | 05 |
-| Contrato da API | Não há OpenAPI, versionamento formal nem testes de contrato | Front-end e futuras integrações dependem de conhecimento implícito | 06 |
-| Sessão e autenticação | JWT longo no `localStorage`, sem refresh, revogação ou lista de sessões | Token vazado permanece válido por até sete dias | 07 |
-| Abuso e força bruta | Não há rate limiting, backoff, captcha ou proteção no login/cadastro | Credenciais e endpoints públicos podem ser explorados | 08 |
-| Identidade | Não há verificação de e-mail nem recuperação de senha real | Contas não confirmadas e usuários sem autoatendimento | 09 |
-| Privacidade e conta | Não há troca de e-mail/senha, exclusão de conta ou exportação de dados | Autonomia e conformidade com LGPD ficam limitadas | 10 |
-| Segredos e demo | Chave JWT padrão, senha demo exposta e restauração pública | Risco relevante se o ambiente for publicado sem ajustes | 11 |
+| Contrato da API | OpenAPI, Swagger em dev/test, erros comuns e contrato estático implementados | Front-end e futuras integrações têm contrato verificável; produção não expõe Swagger | 06 |
+| Sessão e autenticação | Access JWT curto, refresh rotativo, revogação, lista de sessões e detecção de reuso implementados | Token vazado tem janela curta e sessão pode ser encerrada no servidor | 07 |
+| Abuso e força bruta | Rate limiting por IP e conta, backoff progressivo, `429` e `Retry-After` implementados | Login e endpoints públicos resistem a automação básica; escala horizontal ainda exige armazenamento compartilhado | 08 |
+| Identidade | Verificação de e-mail e recuperação de senha reais implementadas | Contas podem confirmar o endereço e redefinir a senha sem suporte manual | 09 |
+| Privacidade e conta | Troca de e-mail/senha, exclusão, exportação, consentimentos e auditoria implementados | Autonomia do aluno e base técnica de LGPD disponíveis; revisão jurídica continua pendente | 10 |
+| Segredos e demo | Perfis, validação de produção, demo desabilitada por padrão e opt-in documentado | Ambiente publicado não herda segredos ou demo de desenvolvimento sem decisão explícita | 11 |
 | Observabilidade | Apenas health check; sem logs estruturados, métricas, tracing ou alertas | Falhas em produção seriam difíceis de diagnosticar | 12 |
-| Empacotamento e deploy | Sem Docker, ambientes, HTTPS, fallback de SPA ou pipeline de publicação | Publicação manual e não reproduzível | 13 |
+| Empacotamento e deploy | Há Dockerfile e Blueprint de demonstração no Render; faltam ambientes formais, HTTPS próprio e pipeline de publicação reproduzível | A demo é publicável, mas a operação de produção ainda é manual | 13 |
 | Backup e recuperação | Sem rotina de backup, retenção ou teste de restauração | Perda de dados sem plano de recuperação | 14 |
 | Leitura e escala | `AccountView` devolve todas as tentativas a cada mutação | Payload cresce sem limite e afeta desempenho | 15 |
-| Autorização | O campo `role` existe, mas não há RBAC nem auditoria | Área administrativa não pode existir com segurança | 16 |
+| Autorização | O campo `role` existe e há auditoria de ações sensíveis, mas não há RBAC | Área administrativa não pode existir com segurança | 16 |
 | Administração de conteúdo | Catálogo só evolui por migração SQL | Gestão de trilhas, módulos e lições exige desenvolvedor | 17 |
 | Administração de alunos | Não há busca, relatórios, exportação ou moderação | Acompanhamento pedagógico e suporte ficam manuais | 18 |
 | Gamificação | Ranking, sequência e conquistas são calculados no cliente; ranking é fictício | Resultados podem divergir entre clientes e não há anti-fraude | 19 |
-| Comunicação | Notificações apenas dentro do app; preferências de e-mail não enviam nada | Baixo retorno e ausência de lembretes transacionais | 20 |
+| Comunicação | E-mails transacionais existem, mas as preferências de comunicação ainda não disparam lembretes ou resumos | Baixo retorno e ausência de mensagens de acompanhamento | 20 |
 
 ### 2.3 Itens fora do roadmap atual
 
@@ -115,12 +121,12 @@ Os itens abaixo não entram nas 20 entregas nesta fase. Podem ser avaliados depo
 | 03 | Lint, formatação e análise estática do front-end | Fundação e qualidade | **Concluída localmente** | 02 | [Entrega 03](entrega-03-lint.md) |
 | 04 | Testes de componentes e E2E dos fluxos críticos | Fundação e qualidade | **Concluída localmente** | 02, 03 | [Entrega 04](entrega-04-testes.md) |
 | 05 | Acessibilidade automatizada e revisão assistiva | Fundação e qualidade | **Concluída localmente** | 04 | [Entrega 05](entrega-05-acessibilidade.md) |
-| 06 | Contrato OpenAPI e documentação viva da API | Fundação e qualidade | Planejada | 01 | A criar |
-| 07 | Endurecimento de sessão e autenticação | Segurança e identidade | Planejada | 01, 06 | A criar |
-| 08 | Rate limiting e proteção contra abuso | Segurança e identidade | Planejada | 07 | A criar |
-| 09 | Verificação de e-mail e recuperação de senha | Segurança e identidade | Planejada | 07, 08 | A criar |
-| 10 | Gestão de conta, privacidade e LGPD | Segurança e identidade | Planejada | 07, 09 | A criar |
-| 11 | Segredos, perfis de ambiente e proteção da demo | Segurança e identidade | Planejada | 07 | A criar |
+| 06 | Contrato OpenAPI e documentação viva da API | Fundação e qualidade | **Concluída localmente** | 01 | [Entrega 06](entrega-06-openapi.md) |
+| 07 | Endurecimento de sessão e autenticação | Segurança e identidade | **Concluída localmente** | 01, 06 | [Entrega 07](entrega-07-sessao.md) |
+| 08 | Rate limiting e proteção contra abuso | Segurança e identidade | **Concluída localmente** | 07 | [Entrega 08](entrega-08-rate-limiting.md) |
+| 09 | Verificação de e-mail e recuperação de senha | Segurança e identidade | **Concluída localmente** | 07, 08 | [Entrega 09](entrega-09-email.md) |
+| 10 | Gestão de conta, privacidade e LGPD | Segurança e identidade | **Concluída localmente** | 07, 09 | [Entrega 10](entrega-10-lgpd.md) |
+| 11 | Segredos, perfis de ambiente e proteção da demo | Segurança e identidade | **Concluída localmente** | 07 | [Entrega 11](entrega-11-perfis.md) |
 | 12 | Observabilidade, logs estruturados e health operacional | Operação e confiabilidade | Planejada | 02, 11 | A criar |
 | 13 | Empacotamento e publicação reproduzível | Operação e confiabilidade | Planejada | 02, 03, 04, 11, 12 | A criar |
 | 14 | Backup, restauração e retenção de dados | Operação e confiabilidade | Planejada | 13 | A criar |
@@ -332,32 +338,32 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Fundação e qualidade |
 | **Dependências** | Entrega 01 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 06](entrega-06-openapi.md) |
 
 **Objetivo:** tornar o contrato da API explícito, navegável e verificável.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- integrar springdoc-openapi;
-- documentar todos os endpoints, DTOs, validações, autenticação e erros;
-- incluir exemplos de requisição e resposta;
-- expor Swagger UI em desenvolvimento e desabilitar ou proteger em produção;
-- gerar uma especificação estática versionada em `docs/`;
-- adicionar testes que verifiquem status e formato dos principais contratos;
-- documentar o fluxo de evolução e versionamento da API.
+- springdoc-openapi 2.8.9 e especificação OpenAPI 3.1 com 25 caminhos;
+- Swagger UI em `dev` e `test`, desabilitado em `prod`;
+- esquema `bearerAuth`, tags, operações e exemplos;
+- respostas comuns `400`, `401` e `429` com conteúdo, aplicadas conforme o tipo de rota;
+- contrato estático em [`docs/api/openapi.json`](../api/openapi.json);
+- teste de contrato que gera e valida a especificação;
+- guia de uso em [`docs/api/README.md`](../api/README.md).
 
-**Fora de escopo:** portal público para desenvolvedores e geração de SDKs.
+**Validação:** `OpenApiContractTest` com 1 teste verde; suíte completa verde.
 
 **Critérios de aceite:**
 
-- [ ] Todos os endpoints atuais aparecem na especificação.
-- [ ] O esquema de autenticação Bearer está documentado.
-- [ ] Erros e validações têm exemplos.
-- [ ] A CI valida a geração da especificação.
-- [ ] O README aponta para a documentação da API.
+- [x] Todos os endpoints atuais aparecem na especificação.
+- [x] O esquema de autenticação Bearer está documentado.
+- [x] Erros e validações têm exemplos.
+- [x] A geração da especificação é validada por teste.
+- [x] O README aponta para a documentação da API.
 
 ---
 
@@ -365,32 +371,34 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Segurança e identidade |
 | **Dependências** | Entregas 01 e 06 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 07](entrega-07-sessao.md) |
 
 **Objetivo:** reduzir o impacto de vazamento de token e permitir encerrar sessões de verdade.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- decidir e documentar a estratégia de armazenamento: cookie `HttpOnly` + CSRF ou `localStorage` com compensações;
-- adotar access token curto e refresh token com rotação;
-- implementar revogação, logout no servidor e lista de sessões;
-- incluir identificador de token e rotação de chave;
-- tratar expiração e renovação no front-end sem perder o fluxo atual;
-- adicionar testes de expiração, rotação, reuso e revogação.
+- access JWT de 15 minutos com `sid` e `ver`;
+- refresh opaco rotativo, guardado como hash SHA-256;
+- detecção de reuso com revogação da sessão;
+- logout no servidor, revogação individual e de todas as sessões;
+- invalidação imediata do access token após revogação;
+- lista de sessões com dispositivo, IP e último uso;
+- renovação automática no front-end em `401`, com repetição única;
+- decisão de manter `localStorage` documentada com compensações.
 
-**Fora de escopo:** MFA, login social e biometria.
+**Validação:** `SessionIntegrationTest` com 6 testes verdes; 5 testes novos no cliente HTTP; suíte do front-end com 50 testes.
 
 **Critérios de aceite:**
 
-- [ ] Access token tem vida curta e refresh token rotativo.
-- [ ] Logout invalida a sessão no servidor.
-- [ ] Token revogado não autentica.
-- [ ] Reuso de refresh token é detectado.
-- [ ] A decisão de armazenamento está documentada.
-- [ ] Testes cobrem os cenários de falha.
+- [x] Access token tem vida curta e refresh token rotativo.
+- [x] Logout invalida a sessão no servidor.
+- [x] Token revogado não autentica.
+- [x] Reuso de refresh token é detectado.
+- [x] A decisão de armazenamento está documentada.
+- [x] Testes cobrem os cenários de falha.
 
 ---
 
@@ -398,33 +406,32 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Segurança e identidade |
 | **Dependências** | Entrega 07 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 08](entrega-08-rate-limiting.md) |
 
 **Objetivo:** proteger login, cadastro, recuperação de senha, demo e tentativas contra automação e força bruta.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- definir limites por IP e por conta para endpoints sensíveis;
-- responder `429` com `Retry-After`;
-- implementar backoff progressivo após falhas de login;
-- incluir gancho para captcha quando necessário;
-- respeitar proxies confiáveis ao ler IP;
-- registrar métricas e logs de bloqueio;
-- tornar limites configuráveis por ambiente;
-- testar cenários de rajada e recuperação.
+- limite por IP em login, cadastro, recuperação, redefinição, verificação, reenvio, demo, restauração e refresh;
+- limite por conta no login, independente do IP;
+- janela fixa configurável, `429` e `Retry-After`;
+- backoff progressivo de 30 s, 120 s e 600 s após falhas;
+- confiança em cabeçalhos de proxy apenas com opt-in;
+- logs e contadores de bloqueio;
+- testes de limite por IP, por conta, backoff e leituras.
 
-**Fora de escopo:** WAF, CDN e proteção de infraestrutura global.
+**Validação:** 6 testes direcionados verdes; suíte completa verde.
 
 **Critérios de aceite:**
 
-- [ ] Limites estão documentados e configuráveis.
-- [ ] Login e cadastro retornam `429` ao exceder a política.
-- [ ] Usuários legítimos não ficam bloqueados indefinidamente.
-- [ ] Bloqueios geram log e métrica.
-- [ ] Testes cobrem janela, reset e `Retry-After`.
+- [x] Limites estão documentados e configuráveis.
+- [x] Login e cadastro retornam `429` ao exceder a política.
+- [x] Usuários legítimos não ficam bloqueados indefinidamente.
+- [x] Bloqueios geram log e métrica.
+- [x] Testes cobrem janela, reset e `Retry-After`.
 
 ---
 
@@ -432,35 +439,34 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Segurança e identidade |
 | **Dependências** | Entregas 07 e 08 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 09](entrega-09-email.md) |
 
 **Objetivo:** confirmar a posse do e-mail e permitir recuperação de senha sem intervenção manual.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- criar abstração de envio de e-mail com provedor SMTP ou API;
-- usar capturador local de e-mails em desenvolvimento;
-- gerar tokens de uso único, com hash e validade;
-- implementar confirmação de conta e reenvio;
-- implementar esqueci minha senha e redefinição;
-- evitar enumeração de contas nas respostas;
-- criar templates em pt-BR;
-- integrar as telas existentes de cadastro e recuperação;
-- testar expiração, reuso, token inválido e sucesso.
+- abstração de e-mail com modos `log` e `smtp`;
+- caixa local em memória e `/api/dev/mailbox` em `dev`/`test`;
+- tokens de uso único com hash SHA-256;
+- confirmação de cadastro, reenvio autenticado e alteração de e-mail;
+- recuperação e redefinição de senha com revogação de sessões;
+- respostas genéricas contra enumeração de contas;
+- telas de verificação, confirmação e nova senha;
+- testes de cadastro, reenvio, recuperação, redefinição e troca de e-mail.
 
-**Fora de escopo:** e-mails marketing e automação de campanhas.
+**Validação:** `EmailFlowIntegrationTest` com 5 testes verdes; suíte do front-end com 50 testes.
 
 **Critérios de aceite:**
 
-- [ ] Cadastro envia confirmação de e-mail.
-- [ ] Recuperação de senha funciona ponta a ponta.
-- [ ] Tokens expiram e não podem ser reutilizados.
-- [ ] A API não revela se um e-mail existe.
-- [ ] O ambiente de desenvolvimento captura e-mails localmente.
-- [ ] Testes cobrem os fluxos e falhas.
+- [x] Cadastro envia confirmação de e-mail.
+- [x] Recuperação de senha funciona ponta a ponta.
+- [x] Tokens expiram e não podem ser reutilizados.
+- [x] A API não revela se um e-mail existe.
+- [x] O ambiente de desenvolvimento captura e-mails localmente.
+- [x] Testes cobrem os fluxos e falhas.
 
 ---
 
@@ -468,35 +474,35 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Segurança e identidade |
 | **Dependências** | Entregas 07 e 09 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 10](entrega-10-lgpd.md) |
 
 **Objetivo:** dar autonomia ao aluno sobre seus dados e preparar o produto para exigências de privacidade.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- alterar senha com confirmação da senha atual;
-- alterar e-mail com verificação do novo endereço;
-- excluir conta com confirmação forte e prazo claro;
-- exportar dados pessoais em JSON;
-- registrar consentimentos e versões de termos;
-- criar página de privacidade e contato do responsável;
-- definir retenção de dados e anonimização;
-- auditar operações sensíveis;
-- testar todos os fluxos e cascatas.
+- troca de senha com confirmação da atual e revogação de sessões;
+- alteração de e-mail com confirmação no novo endereço;
+- exclusão definitiva com senha e confirmação `EXCLUIR`;
+- exportação JSON dos dados do próprio usuário;
+- consentimentos versionados de termos e privacidade;
+- auditoria de ações sensíveis com IP e user agent;
+- página `/privacidade` em pt-BR;
+- seção de segurança e privacidade no perfil;
+- proteção da conta demo contra ações destrutivas.
 
-**Fora de escopo:** parecer jurídico, DPO externo e adequação legal completa.
+**Validação:** `PrivacyIntegrationTest` com 5 testes verdes; exportação e exclusão validadas ponta a ponta.
 
 **Critérios de aceite:**
 
-- [ ] O aluno consegue trocar senha e e-mail com segurança.
-- [ ] A exclusão remove ou anonimiza os dados previstos.
-- [ ] A exportação entrega os dados do próprio usuário.
-- [ ] Consentimentos e versões ficam registrados.
-- [ ] A política de retenção está documentada.
-- [ ] Testes cobrem autorização e cascatas.
+- [x] O aluno consegue trocar senha e e-mail com segurança.
+- [x] A exclusão remove ou anonimiza os dados previstos.
+- [x] A exportação entrega os dados do próprio usuário.
+- [x] Consentimentos e versões ficam registrados.
+- [x] A política de retenção está documentada.
+- [x] Testes cobrem autorização e cascatas.
 
 ---
 
@@ -504,34 +510,35 @@ O roteiro manual está documentado, mas a execução com NVDA ou VoiceOver não 
 
 | Campo | Valor |
 | --- | --- |
-| **Status** | Planejada |
+| **Status** | Concluída localmente em 03/12/2026 |
 | **Fase** | Segurança e identidade |
 | **Dependências** | Entrega 07 |
-| **Documento** | A criar |
+| **Documento** | [Entrega 11](entrega-11-perfis.md) |
 
 **Objetivo:** impedir que configurações de desenvolvimento cheguem a ambientes publicados.
 
-**Escopo previsto:**
+**Escopo entregue:**
 
-- separar perfis `dev`, `test` e `prod`;
-- exigir JWT secret forte e falhar rápido quando ausente em produção;
-- remover senha demo e seed automático de produção;
-- restringir ou desabilitar a restauração pública da demo;
-- externalizar banco, CORS, e-mail e demais segredos;
-- criar `.env.example` sem valores reais;
-- documentar rotação de segredos;
-- adicionar testes de configuração inválida.
+- perfis `dev`, `test` e `prod` com propriedades tipadas;
+- validador de produção com falha rápida;
+- JWT forte e sem valor de desenvolvimento;
+- PostgreSQL, CORS, SMTP e URL pública validados;
+- demo desabilitada por padrão em produção, com opt-in explícito para avaliação;
+- restauração da demo autenticada e auditada;
+- Swagger desabilitado em produção;
+- `.env.example` sem segredos e roteiro de rotação;
+- `render.yaml` com perfil `prod` e variáveis ligadas ao banco.
 
-**Fora de escopo:** cofre gerenciado de segredos, que pode ser acoplado ao ambiente de deploy.
+**Validação:** `DemoDisabledIntegrationTest` com 3 testes e `ProductionConfigValidatorTest` com 5 testes; ambos verdes.
 
 **Critérios de aceite:**
 
-- [ ] Produção não inicia com segredo padrão ou fraco.
-- [ ] A conta demo não é recriada automaticamente em produção.
-- [ ] A restauração da demo não é pública em produção.
-- [ ] Cada perfil tem configuração documentada.
-- [ ] Nenhum segredo real está no repositório.
-- [ ] Testes cobrem as validações de configuração.
+- [x] Produção não inicia com segredo padrão ou fraco.
+- [x] A conta demo não é recriada automaticamente em produção.
+- [x] A restauração da demo não é pública em produção.
+- [x] Cada perfil tem configuração documentada.
+- [x] Nenhum segredo real está no repositório.
+- [x] Testes cobrem as validações de configuração.
 
 ---
 
@@ -916,13 +923,15 @@ Uma entrega só é considerada concluída quando:
 | Repositório | Repositório publicado no GitHub; o workflow atual ainda não teve execução remota verde e a `main` não está protegida | Executar o workflow, corrigir falhas e ativar branch protection antes de mudanças grandes |
 | Banco de teste | A suíte exige PostgreSQL local ativo | Documentado; CI deve subir serviço PostgreSQL |
 | E2E local | A suíte E2E exige PostgreSQL, JDK 21 e Maven, além do Chromium do Playwright | Documentado no README e no `CONTRIBUTING.md`; CI prepara o ambiente |
-| Logout | O fluxo atual termina em `/entrar`, embora o Sidebar tente navegar para `/` | Comportamento registrado nos testes; reavaliar na Entrega 07 |
+| Logout | Resolvido na Entrega 07: o logout encerra a sessão no servidor e o front-end limpa access e refresh | Comportamento coberto por testes de sessão |
 | Ferramentas de lint | ESLint 9 é a última linha suportada pelo `eslint-plugin-jsx-a11y` atual | Acompanhar o plugin e migrar para ESLint 10 quando houver suporte |
-| Sessão | `localStorage` é simples, mas vulnerável a XSS | Decidir entre cookie `HttpOnly` + CSRF e alternativas na Entrega 07 |
-| E-mail | Provedor ainda não definido | Escolher SMTP ou API na Entrega 09; manter capturador local |
-| Deploy | Plataforma de hospedagem ainda não definida | Definir na Entrega 13; evitar acoplamento prematuro |
+| Sessão | `localStorage` foi mantido com access curto, refresh rotativo, revogação e detecção de reuso | Dívida residual de XSS documentada; cookie `HttpOnly` + CSRF é a evolução recomendada |
+| E-mail | Abstração `log`/`smtp` implementada; envio real depende de credenciais do provedor | Configurar SMTP no ambiente de publicação e validar entrega |
+| Rate limiting | Contadores em memória não são compartilhados entre instâncias | Migrar para Redis ou gateway ao escalar horizontalmente |
+| Demo | Em produção fica desligada por padrão; o Render usa opt-in explícito para a banca | Remover o opt-in ao encerrar a avaliação |
+| Deploy | Plataforma de hospedagem ainda não definida para produção | Definir na Entrega 13; o Render atual é demonstração temporária |
 | Administração | Escopo acadêmico pode ser menor que o produto real | Validar profundidade das Entregas 17 e 18 com o orientador |
-| LGPD | Exigências variam conforme operação e instituição | Revisar com responsável legal antes da Entrega 10 |
+| LGPD | Base técnica implementada, mas não há parecer jurídico | Revisar com responsável legal antes de uso real |
 | Ranking | Regras podem incentivar digitação apressada | Validar fórmula com precisão e consistência, não só WPM |
 | Escopo | 20 entregas é um plano extenso | Implementar sob demanda, sem antecipar complexidade |
 
@@ -931,10 +940,9 @@ Uma entrega só é considerada concluída quando:
 ## 8. Próximos passos recomendados
 
 1. Publicar o repositório no GitHub, executar a CI e ativar a proteção da `main`.
-2. Fechar a fundação com **06**.
-3. Antes de qualquer publicação, executar **07, 08, 09, 10 e 11**.
-4. Publicar com segurança depois de **12, 13 e 14**.
-5. Evoluir produto e administração com **15 a 20**, conforme prioridade acadêmica.
+2. Evoluir a operação com **12, 13 e 14** antes de um ambiente de produção real.
+3. Evoluir produto e administração com **15 a 20**, conforme prioridade acadêmica.
+4. Remover o opt-in da demo no Render ao encerrar a avaliação.
 
 A próxima entrega só deve ser iniciada quando solicitada.
 
@@ -949,3 +957,4 @@ A próxima entrega só deve ser iniciada quando solicitada.
 | 25/11/2026 | 03 — Lint, formatação e análise estática | ESLint 9, Prettier e `.editorconfig`; baseline de 15 erros corrigido; lint e formatação na CI; validação local completa |
 | 26–27/11/2026 | 04 — Testes de componentes e E2E | 46 testes de componente e 11 E2E em 1,2 min; banco PostgreSQL dedicado; job de E2E na CI; validação local completa |
 | 29/11/2026 | 05 — Acessibilidade automatizada | 12 testes de acessibilidade, 33 varreduras axe em 15 rotas, correções de teclado/foco/contraste/erros, roteiro NVDA/VoiceOver e job de acessibilidade na CI; execução assistiva real pendente |
+| 03/12/2026 | 06–11 — Contrato, sessão, abuso, identidade e privacidade | OpenAPI com 25 caminhos, refresh rotativo, rate limiting por IP/conta, e-mails transacionais, LGPD, perfis de produção e demo protegida; 55 testes de backend e 50 de front-end verdes |

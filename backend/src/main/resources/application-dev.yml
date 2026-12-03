@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${DIGITACOURSE_DB_URL:jdbc:postgresql://127.0.0.1:5432/digitacourse}
+    username: ${DIGITACOURSE_DB_USER:postgres}
+    password: ${DIGITACOURSE_DB_PASSWORD:}
+
+app:
+  jwt:
+    secret: ${DIGITACOURSE_JWT_SECRET:digitacourse-local-dev-secret-key-change-before-production-2026}
+  cors:
+    allowed-origins: ${DIGITACOURSE_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173}
+  demo:
+    enabled: ${DIGITACOURSE_DEMO_ENABLED:true}
+  openapi:
+    enabled: ${DIGITACOURSE_OPENAPI_ENABLED:true}
+  mail:
+    mode: ${DIGITACOURSE_MAIL_MODE:log}
+    app-base-url: ${DIGITACOURSE_APP_BASE_URL:http://localhost:5173}
+  security:
+    trust-forwarded-headers: ${DIGITACOURSE_TRUST_FORWARDED_HEADERS:false}
+
+logging:
+  level:
+    com.digitacourse.api: INFO

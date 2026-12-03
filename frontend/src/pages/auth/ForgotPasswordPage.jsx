@@ -2,22 +2,34 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import AuthLayout from '../../components/auth/AuthLayout'
 import { ArrowLeft, CheckCircle, Mail } from '../../components/Icons'
+import { useApp } from '../../context/AppContext'
 import usePageMeta from '../../hooks/usePageMeta'
 
 export default function ForgotPasswordPage() {
+  const { forgotPassword } = useApp()
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   usePageMeta('Recuperar senha — DigitaCourse', 'Recupere o acesso à sua conta do DigitaCourse.')
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    if (submitting) return
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Informe um e-mail válido.')
       return
     }
+
+    setSubmitting(true)
     setError('')
+    const result = await forgotPassword(email.trim().toLowerCase())
+    setSubmitting(false)
+    if (!result.ok) {
+      setError(result.error)
+      return
+    }
     setSent(true)
   }
 
@@ -28,8 +40,8 @@ export default function ForgotPasswordPage() {
         <h1>{sent ? 'Verifique seu e-mail.' : 'Esqueceu a senha?'}</h1>
         <p className="auth-card__lead">
           {sent
-            ? 'Se existir uma conta com este e-mail, as instruções de recuperação apareceriam aqui.'
-            : 'Informe o e-mail da sua conta. A recuperação automática por e-mail ainda não faz parte desta etapa.'}
+            ? 'Se existir uma conta com este e-mail, as instruções de recuperação chegarão em instantes.'
+            : 'Informe o e-mail da sua conta. Enviaremos um link de uso único para criar uma nova senha.'}
         </p>
 
         {sent ? (
@@ -39,8 +51,8 @@ export default function ForgotPasswordPage() {
             </span>
             <strong>Pedido registrado</strong>
             <p>
-              A recuperação de senha ainda depende de um serviço de e-mail, que não faz parte desta
-              etapa. Nenhuma mensagem foi enviada.
+              Por segurança, não confirmamos se o endereço está cadastrado. O link expira em 1 hora
+              e só pode ser usado uma vez.
             </p>
             <Link className="btn btn--outline" to="/entrar">
               <ArrowLeft size={16} />
@@ -75,8 +87,8 @@ export default function ForgotPasswordPage() {
                 </span>
               </label>
 
-              <button className="btn btn--primary auth-submit" type="submit">
-                Enviar instruções
+              <button className="btn btn--primary auth-submit" type="submit" disabled={submitting}>
+                {submitting ? 'Enviando…' : 'Enviar instruções'}
               </button>
             </form>
           </>

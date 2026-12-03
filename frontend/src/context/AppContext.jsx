@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { courses as fallbackCourses } from '../data/courses'
-import { api, ApiError, clearToken, getToken, storeToken } from '../lib/api'
+import { api, ApiError, clearToken, getRefreshToken, getToken, storeSession } from '../lib/api'
 import {
   buildAchievements,
   buildChallenges,
@@ -36,7 +36,7 @@ export function AppProvider({ children }) {
         // The public site can still render with the bundled catalog while the API is offline.
       })
 
-    if (!getToken()) {
+    if (!getToken() && !getRefreshToken()) {
       setAuthReady(true)
       return () => {
         active = false
@@ -63,7 +63,7 @@ export function AppProvider({ children }) {
   }, [])
 
   const applySession = useCallback((session) => {
-    storeToken(session.token)
+    storeSession(session)
     setAccount(session.account)
     setAuthReady(true)
   }, [])
@@ -119,10 +119,18 @@ export function AppProvider({ children }) {
     [applySession],
   )
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    const refresh = getRefreshToken()
     clearToken()
     setAccount(null)
     setAuthReady(true)
+    if (refresh) {
+      try {
+        await api.logout(refresh)
+      } catch {
+        // A sessão local já foi encerrada; o servidor expira o refresh token sozinho.
+      }
+    }
   }, [])
 
   const updateProfile = useCallback(async ({ name, prefs }) => {
@@ -175,6 +183,133 @@ export function AppProvider({ children }) {
       return { ok: false, error: errorMessage(error) }
     }
   }, [applySession])
+
+  const forgotPassword = useCallback(async (email) => {
+    try {
+      await api.forgotPassword(email)
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const resetPassword = useCallback(async (resetToken, password) => {
+    try {
+      const result = await api.resetPassword(resetToken, password)
+      return { ok: true, message: result?.message }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const verifyEmail = useCallback(async (verificationToken) => {
+    try {
+      const result = await api.verifyEmail(verificationToken)
+      return { ok: true, message: result?.message }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const confirmEmailChange = useCallback(async (confirmationToken) => {
+    try {
+      const result = await api.confirmEmailChange(confirmationToken)
+      return { ok: true, message: result?.message }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const resendVerification = useCallback(async () => {
+    try {
+      const result = await api.resendVerification()
+      if (account) setAccount(await api.me())
+      return { ok: true, message: result?.message }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [account])
+
+  const changePassword = useCallback(async (currentPassword, newPassword) => {
+    try {
+      await api.changePassword(currentPassword, newPassword)
+      clearToken()
+      setAccount(null)
+      setAuthReady(true)
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const requestEmailChange = useCallback(async (newEmail, password) => {
+    try {
+      const result = await api.requestEmailChange(newEmail, password)
+      setAccount(await api.me())
+      return { ok: true, message: result?.message }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const deleteAccount = useCallback(async (password, confirmation) => {
+    try {
+      await api.deleteAccount(password, confirmation)
+      clearToken()
+      setAccount(null)
+      setAuthReady(true)
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const exportData = useCallback(async () => {
+    try {
+      const data = await api.exportData()
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'digitacourse-dados.json'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      URL.revokeObjectURL(url)
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const listSessions = useCallback(async () => {
+    try {
+      return { ok: true, sessions: await api.sessions() }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const revokeSession = useCallback(async (sessionId) => {
+    try {
+      await api.revokeSession(sessionId)
+      return { ok: true, sessions: await api.sessions() }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
+
+  const revokeAllSessions = useCallback(async () => {
+    try {
+      await api.revokeAllSessions()
+      clearToken()
+      setAccount(null)
+      setAuthReady(true)
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: errorMessage(error) }
+    }
+  }, [])
 
   const markNotificationRead = useCallback((id) => {
     setAccount((current) =>
@@ -315,6 +450,18 @@ export function AppProvider({ children }) {
       recordAttempt,
       resetProgress,
       restoreDemo,
+      forgotPassword,
+      resetPassword,
+      verifyEmail,
+      confirmEmailChange,
+      resendVerification,
+      changePassword,
+      requestEmailChange,
+      deleteAccount,
+      exportData,
+      listSessions,
+      revokeSession,
+      revokeAllSessions,
       attempts,
       completedLessons,
       stats,
@@ -344,6 +491,18 @@ export function AppProvider({ children }) {
       recordAttempt,
       resetProgress,
       restoreDemo,
+      forgotPassword,
+      resetPassword,
+      verifyEmail,
+      confirmEmailChange,
+      resendVerification,
+      changePassword,
+      requestEmailChange,
+      deleteAccount,
+      exportData,
+      listSessions,
+      revokeSession,
+      revokeAllSessions,
       attempts,
       completedLessons,
       stats,

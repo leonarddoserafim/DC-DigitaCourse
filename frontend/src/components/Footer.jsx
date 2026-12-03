@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import { ArrowUp } from './Icons'
 
@@ -29,6 +30,9 @@ export default function Footer() {
                   <a href={link.href}>{link.label}</a>
                 </li>
               ))}
+              <li>
+                <Link to="/privacidade">Privacidade e LGPD</Link>
+              </li>
             </ul>
           </div>
 

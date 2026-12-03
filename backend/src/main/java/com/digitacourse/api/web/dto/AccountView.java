@@ -12,7 +12,14 @@ public record AccountView(
         List<AttemptView> attempts,
         List<NotificationView> notifications) {
 
-    public record UserView(UUID id, String name, String email, String role, Instant joinedAt) {
+    public record UserView(
+            UUID id,
+            String name,
+            String email,
+            String role,
+            Instant joinedAt,
+            boolean emailVerified,
+            String pendingEmail) {
     }
 
     public record PreferencesView(

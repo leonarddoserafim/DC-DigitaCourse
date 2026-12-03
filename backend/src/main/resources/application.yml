@@ -1,11 +1,13 @@
 spring:
   application:
     name: digitacourse-api
+  profiles:
+    default: dev
   autoconfigure:
     exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
   datasource:
-    url: ${DIGITACOURSE_DB_URL:jdbc:postgresql://${DIGITACOURSE_DB_HOST:127.0.0.1}:${DIGITACOURSE_DB_PORT:5432}/${DIGITACOURSE_DB_NAME:digitacourse}}
-    username: ${DIGITACOURSE_DB_USER:postgres}
+    url: ${DIGITACOURSE_DB_URL:}
+    username: ${DIGITACOURSE_DB_USER:}
     password: ${DIGITACOURSE_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
@@ -23,18 +25,68 @@ spring:
     locations: classpath:db/migration
   jackson:
     default-property-inclusion: non_null
+  mail:
+    host: ${DIGITACOURSE_MAIL_HOST:}
+    port: ${DIGITACOURSE_MAIL_PORT:587}
+    username: ${DIGITACOURSE_MAIL_USERNAME:}
+    password: ${DIGITACOURSE_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${DIGITACOURSE_MAIL_AUTH:true}
+          starttls:
+            enable: ${DIGITACOURSE_MAIL_STARTTLS:true}
 
 server:
   port: ${PORT:8080}
+  forward-headers-strategy: ${DIGITACOURSE_FORWARD_HEADERS_STRATEGY:none}
   error:
     include-message: never
 
 app:
   jwt:
-    secret: ${DIGITACOURSE_JWT_SECRET:digitacourse-local-dev-secret-key-change-before-production-2026}
-    expiration-hours: 168
+    secret: ${DIGITACOURSE_JWT_SECRET:}
+    access-token-minutes: ${DIGITACOURSE_JWT_ACCESS_MINUTES:15}
+    refresh-token-days: ${DIGITACOURSE_JWT_REFRESH_DAYS:30}
   cors:
-    allowed-origins: ${DIGITACOURSE_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173}
+    allowed-origins: ${DIGITACOURSE_CORS_ALLOWED_ORIGINS:}
+  demo:
+    enabled: ${DIGITACOURSE_DEMO_ENABLED:false}
+    allow-in-production: ${DIGITACOURSE_DEMO_ALLOW_IN_PRODUCTION:false}
+  openapi:
+    enabled: ${DIGITACOURSE_OPENAPI_ENABLED:false}
+  mail:
+    mode: ${DIGITACOURSE_MAIL_MODE:log}
+    from: ${DIGITACOURSE_MAIL_FROM:nao-responda@digitacourse.local}
+    app-base-url: ${DIGITACOURSE_APP_BASE_URL:http://localhost:5173}
+  legal:
+    terms-version: ${DIGITACOURSE_TERMS_VERSION:2026.1}
+    privacy-version: ${DIGITACOURSE_PRIVACY_VERSION:2026.1}
+    privacy-contact: ${DIGITACOURSE_PRIVACY_CONTACT:privacidade@digitacourse.com}
+  security:
+    trust-forwarded-headers: ${DIGITACOURSE_TRUST_FORWARDED_HEADERS:false}
+    rate-limit:
+      enabled: ${DIGITACOURSE_RATE_LIMIT_ENABLED:true}
+      window-seconds: ${DIGITACOURSE_RATE_LIMIT_WINDOW_SECONDS:60}
+      login-per-ip: ${DIGITACOURSE_RATE_LIMIT_LOGIN_PER_IP:20}
+      login-per-account: ${DIGITACOURSE_RATE_LIMIT_LOGIN_PER_ACCOUNT:8}
+      signup-per-ip: ${DIGITACOURSE_RATE_LIMIT_SIGNUP_PER_IP:10}
+      forgot-per-ip: ${DIGITACOURSE_RATE_LIMIT_FORGOT_PER_IP:8}
+      reset-per-ip: ${DIGITACOURSE_RATE_LIMIT_RESET_PER_IP:10}
+      verify-per-ip: ${DIGITACOURSE_RATE_LIMIT_VERIFY_PER_IP:20}
+      demo-per-ip: ${DIGITACOURSE_RATE_LIMIT_DEMO_PER_IP:10}
+      refresh-per-ip: ${DIGITACOURSE_RATE_LIMIT_REFRESH_PER_IP:60}
+      login-failure-threshold: ${DIGITACOURSE_LOGIN_FAILURE_THRESHOLD:5}
+      login-failure-window-seconds: ${DIGITACOURSE_LOGIN_FAILURE_WINDOW_SECONDS:900}
+      login-backoff-seconds: 30,120,600
+
+springdoc:
+  api-docs:
+    enabled: ${app.openapi.enabled}
+  swagger-ui:
+    enabled: ${app.openapi.enabled}
+    path: /swagger-ui.html
+  paths-to-match: /api/**
 
 logging:
   level:

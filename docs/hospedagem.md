@@ -29,7 +29,7 @@ O plano free não cobra pelo uso, mas confirme as condições atuais no painel d
 
 ## 2. Antes de começar
 
-1. O repositório precisa estar no GitHub com os arquivos `render.yaml`, `backend/Dockerfile` e as alterações de `application.yml`.
+1. O repositório precisa estar no GitHub com os arquivos `render.yaml`, `backend/Dockerfile` e as alterações de `application.yml`/`application-prod.yml`.
 2. Crie uma conta em [render.com](https://render.com) e conecte o GitHub.
 3. Não é necessário Docker, Maven ou PostgreSQL na sua máquina para o deploy.
 
@@ -50,7 +50,7 @@ O Render lê o `render.yaml` da raiz do repositório e cria os três recursos de
 6. Quando os dois serviços estiverem **Live**, abra:
    - API: `https://digitacourse-api.onrender.com/api/health`
    - Site: `https://digitacourse-web.onrender.com`
-7. No site, clique em **Entrar com conta de demonstração**. A conta demo é criada no primeiro acesso pelo endpoint `/api/auth/demo`.
+7. No site, clique em **Entrar com conta de demonstração**. A demo está habilitada por opt-in explícito (`DIGITACOURSE_DEMO_ALLOW_IN_PRODUCTION=true`) e a conta é criada na inicialização da API.
 
 ### Se as URLs forem diferentes
 
@@ -61,14 +61,16 @@ Nesse caso, ajuste os dois valores no `render.yaml`:
 ```yaml
 # API
 - key: DIGITACOURSE_CORS_ALLOWED_ORIGINS
-  value: https://SUA-URL-DO-FRONT.onrender.com,http://localhost:5173,http://127.0.0.1:5173
+  value: https://SUA-URL-DO-FRONT.onrender.com
+- key: DIGITACOURSE_APP_BASE_URL
+  value: https://SUA-URL-DO-FRONT.onrender.com
 
 # Site estático
 - key: VITE_API_URL
   value: https://SUA-URL-DA-API.onrender.com/api
 ```
 
-Depois faça commit e push. O Render sincroniza o Blueprint e refaz o deploy. A URL do front-end entra **sem barra no final**.
+Em produção o CORS não aceita `localhost`, `127.0.0.1` nem `*`; o validador recusa a inicialização. Depois faça commit e push. O Render sincroniza o Blueprint e refaz o deploy. A URL do front-end entra **sem barra no final**.
 
 ---
 
@@ -89,12 +91,16 @@ Se a API estiver dormindo, a primeira chamada pode demorar. Abra o `/api/health`
 ## 5. Segurança e limites assumidos
 
 - **HTTPS** é fornecido pelo Render nos dois serviços.
-- **CORS** fica restrito à URL do site estático e ao ambiente local; não uses `*`.
+- **Perfil `prod`** ativa a validação de configuração e falha rápido se faltar segredo, banco, CORS ou URL pública.
+- **CORS** fica restrito à URL do site estático; não usa `localhost` nem `*`.
 - **JWT** usa um segredo aleatório gerado pelo Render (`generateValue: true`), não o valor de desenvolvimento.
 - **Banco** recebe host, porta, nome, usuário e senha por variáveis ligadas ao recurso `digitacourse-db`; nada fica no repositório.
-- **Demo** continua com o endpoint público de restauração. Em produção, isso precisaria ser restrito por ambiente ou removido (Entrega 11).
-- **Token no `localStorage`** continua sendo a dívida conhecida da Entrega 07.
-- **Sem e-mail real, sem admin, sem LGPD completa** — o escopo é o mesmo da PoC local.
+- **Demo** fica desabilitada por padrão em produção. O Blueprint habilita com `DIGITACOURSE_DEMO_ENABLED=true` e `DIGITACOURSE_DEMO_ALLOW_IN_PRODUCTION=true` apenas para a avaliação; remova o opt-in ao encerrar.
+- **E-mails** ficam em modo `log` nesta demo; nenhuma mensagem real é enviada. Para envio real, configure SMTP e remova o modo `log`.
+- **Sessão** usa access curto, refresh rotativo e revogação no servidor; o token continua no `localStorage`, com a dívida residual de XSS documentada.
+- **Rate limiting** por IP e por conta está ativo; os contadores são locais à instância.
+- **Swagger/OpenAPI** fica desabilitado em produção.
+- **Sem admin, observabilidade completa ou backup automatizado** — esses itens pertencem às próximas entregas.
 
 ---
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const TOKEN_KEY = 'digitacourse:token:v1'
+const REFRESH_KEY = 'digitacourse:refresh:v1'
 
 function mockResponse({ status = 200, body = '' } = {}) {
   return {
@@ -193,5 +194,92 @@ describe('cliente HTTP da API', () => {
     await expect(api.getCatalog()).rejects.toThrow(
       'Não foi possível conectar à API. Verifique se o back-end está em execução.',
     )
+  })
+
+  it('guarda access e refresh tokens da sessão completa', async () => {
+    const { getRefreshToken, getToken, storeSession } = await loadApi()
+
+    storeSession({ token: 'access-1', refreshToken: 'refresh-1' })
+
+    expect(getToken()).toBe('access-1')
+    expect(getRefreshToken()).toBe('refresh-1')
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('access-1')
+    expect(localStorage.getItem(REFRESH_KEY)).toBe('refresh-1')
+  })
+
+  it('renova a sessão em um 401 e repete a requisição original', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        mockResponse({ status: 401, body: JSON.stringify({ message: 'Sessão expirada.' }) }),
+      )
+      .mockResolvedValueOnce(
+        mockResponse({
+          body: JSON.stringify({
+            token: 'access-novo',
+            refreshToken: 'refresh-novo',
+            account: {},
+          }),
+        }),
+      )
+      .mockResolvedValueOnce(mockResponse({ body: JSON.stringify({ name: 'Marina' }) }))
+
+    const { api, getRefreshToken, getToken, storeRefreshToken, storeToken } = await loadApi()
+    storeToken('access-antigo')
+    storeRefreshToken('refresh-antigo')
+
+    await expect(api.me()).resolves.toEqual({ name: 'Marina' })
+
+    expect(getToken()).toBe('access-novo')
+    expect(getRefreshToken()).toBe('refresh-novo')
+    expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/auth/refresh', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken: 'refresh-antigo' }),
+    })
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      3,
+      '/api/me',
+      expect.objectContaining({
+        headers: expect.objectContaining({ Authorization: 'Bearer access-novo' }),
+      }),
+    )
+  })
+
+  it('encerra a sessão local quando o refresh token também expirou', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        mockResponse({ status: 401, body: JSON.stringify({ message: 'Sessão expirada.' }) }),
+      )
+      .mockResolvedValueOnce(
+        mockResponse({ status: 401, body: JSON.stringify({ message: 'Sessão expirada.' }) }),
+      )
+
+    const { api, getRefreshToken, getToken, storeRefreshToken, storeToken } = await loadApi()
+    storeToken('access-antigo')
+    storeRefreshToken('refresh-antigo')
+
+    await expect(api.me()).rejects.toMatchObject({ status: 401 })
+    expect(getToken()).toBeNull()
+    expect(getRefreshToken()).toBeNull()
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull()
+    expect(localStorage.getItem(REFRESH_KEY)).toBeNull()
+  })
+
+  it('envia o refresh token ao encerrar a sessão no servidor', async () => {
+    fetchMock.mockResolvedValue(mockResponse({ status: 204 }))
+    const { api, storeRefreshToken, storeToken } = await loadApi()
+    storeToken('access-1')
+    storeRefreshToken('refresh-1')
+
+    await api.logout('refresh-1')
+
+    expect(fetchMock).toHaveBeenCalledWith('/api/auth/logout', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ refreshToken: 'refresh-1' }),
+    })
   })
 })

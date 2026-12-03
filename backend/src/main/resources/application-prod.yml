@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    # Em ambientes como o Render, host/porta/nome chegam separados. A URL JDBC
+    # é montada aqui quando DIGITACOURSE_DB_URL não é definida explicitamente.
+    url: ${DIGITACOURSE_DB_URL:jdbc:postgresql://${DIGITACOURSE_DB_HOST:localhost}:${DIGITACOURSE_DB_PORT:5432}/${DIGITACOURSE_DB_NAME:digitacourse}}
+    username: ${DIGITACOURSE_DB_USER}
+    password: ${DIGITACOURSE_DB_PASSWORD}
+  mail:
+    host: ${DIGITACOURSE_MAIL_HOST:}
+
+server:
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${DIGITACOURSE_JWT_SECRET}
+    access-token-minutes: ${DIGITACOURSE_JWT_ACCESS_MINUTES:15}
+    refresh-token-days: ${DIGITACOURSE_JWT_REFRESH_DAYS:30}
+  cors:
+    allowed-origins: ${DIGITACOURSE_CORS_ALLOWED_ORIGINS}
+  demo:
+    enabled: ${DIGITACOURSE_DEMO_ENABLED:false}
+    allow-in-production: ${DIGITACOURSE_DEMO_ALLOW_IN_PRODUCTION:false}
+  openapi:
+    enabled: ${DIGITACOURSE_OPENAPI_ENABLED:false}
+  mail:
+    mode: ${DIGITACOURSE_MAIL_MODE:smtp}
+    from: ${DIGITACOURSE_MAIL_FROM}
+    app-base-url: ${DIGITACOURSE_APP_BASE_URL}
+  security:
+    trust-forwarded-headers: ${DIGITACOURSE_TRUST_FORWARDED_HEADERS:true}
+    rate-limit:
+      enabled: ${DIGITACOURSE_RATE_LIMIT_ENABLED:true}
+      login-per-ip: ${DIGITACOURSE_RATE_LIMIT_LOGIN_PER_IP:20}
+      login-per-account: ${DIGITACOURSE_RATE_LIMIT_LOGIN_PER_ACCOUNT:8}
+      signup-per-ip: ${DIGITACOURSE_RATE_LIMIT_SIGNUP_PER_IP:6}
+      forgot-per-ip: ${DIGITACOURSE_RATE_LIMIT_FORGOT_PER_IP:6}
+      reset-per-ip: ${DIGITACOURSE_RATE_LIMIT_RESET_PER_IP:10}
+      verify-per-ip: ${DIGITACOURSE_RATE_LIMIT_VERIFY_PER_IP:20}
+      demo-per-ip: ${DIGITACOURSE_RATE_LIMIT_DEMO_PER_IP:10}
+      refresh-per-ip: ${DIGITACOURSE_RATE_LIMIT_REFRESH_PER_IP:60}
+      login-failure-threshold: ${DIGITACOURSE_LOGIN_FAILURE_THRESHOLD:5}
+      login-failure-window-seconds: ${DIGITACOURSE_LOGIN_FAILURE_WINDOW_SECONDS:900}
+      login-backoff-seconds: 30,120,600
+
+logging:
+  level:
+    com.digitacourse.api: INFO

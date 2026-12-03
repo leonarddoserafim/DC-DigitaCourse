@@ -161,7 +161,7 @@ class AuthIntegrationTest extends ApiIntegrationTestSupport {
                                 """))
                 .andExpect(status().isCreated());
 
-        JsonNode response = json(mockMvc.perform(post("/api/auth/demo/restore"))
+        JsonNode response = json(mockMvc.perform(authorized(post("/api/me/restore-demo"), token))
                 .andExpect(status().isOk()));
         JsonNode restored = response.path("account");
 

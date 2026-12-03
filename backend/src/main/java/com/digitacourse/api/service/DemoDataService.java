@@ -94,6 +94,8 @@ public class DemoDataService {
         demo.setPasswordHash(passwordEncoder.encode(DEMO_PASSWORD));
         demo.setRole("Aluno");
         demo.setJoinedAt(Instant.now().minus(64, ChronoUnit.DAYS));
+        demo.setEmailVerified(true);
+        demo.setPendingEmail(null);
         userRepository.save(demo);
         ensurePreferences(demo.getId());
         seedActivity(demo.getId());
@@ -113,6 +115,8 @@ public class DemoDataService {
         demo.setName("Marina Costa");
         demo.setRole("Aluno");
         demo.setJoinedAt(Instant.now().minus(64, ChronoUnit.DAYS));
+        demo.setEmailVerified(true);
+        demo.setPendingEmail(null);
         userRepository.save(demo);
 
         UserPreferences preferences = ensurePreferences(demo.getId());

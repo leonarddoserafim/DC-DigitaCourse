@@ -10,6 +10,8 @@
 
 > **Regra de ouro:** cada slide responde a uma pergunta. Se a banca interromper, responda em uma frase, conecte com a evidência e volte ao fio da apresentação.
 
+> **Nota de escopo:** as falas abaixo acompanham o deck gerado em 02/12/2026, que retrata o projeto até a Entrega 05. As Entregas 06 a 11 já estão concluídas localmente — OpenAPI, sessão revogável, rate limiting, verificação de e-mail, LGPD e perfis de produção — e estão documentadas no [roadmap de entregas](../entregas/README.md). Se a banca perguntar pelo estado atual, cite essa evolução sem atribuí-la aos slides.
+
 ---
 
 ## 1. Mapa dos cinco critérios

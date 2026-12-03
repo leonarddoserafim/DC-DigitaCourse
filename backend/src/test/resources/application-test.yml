@@ -15,9 +15,38 @@ spring:
 app:
   jwt:
     secret: ${DIGITACOURSE_TEST_JWT_SECRET:digitacourse-test-secret-key-with-at-least-32-characters}
-    expiration-hours: 2
+    access-token-minutes: 15
+    refresh-token-days: 30
   cors:
     allowed-origins: http://localhost:5173
+  demo:
+    enabled: true
+  openapi:
+    enabled: true
+  mail:
+    mode: log
+    from: testes@digitacourse.local
+    app-base-url: http://localhost:5173
+  legal:
+    terms-version: "2026.1"
+    privacy-version: "2026.1"
+    privacy-contact: privacidade@digitacourse.com
+  security:
+    trust-forwarded-headers: false
+    rate-limit:
+      enabled: true
+      window-seconds: 60
+      login-per-ip: 1000
+      login-per-account: 1000
+      signup-per-ip: 1000
+      forgot-per-ip: 1000
+      reset-per-ip: 1000
+      verify-per-ip: 1000
+      demo-per-ip: 1000
+      refresh-per-ip: 1000
+      login-failure-threshold: 1000
+      login-failure-window-seconds: 60
+      login-backoff-seconds: 1
 
 logging:
   level:

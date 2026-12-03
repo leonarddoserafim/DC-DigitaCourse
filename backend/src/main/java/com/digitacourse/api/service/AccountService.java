@@ -82,7 +82,9 @@ public class AccountService {
                         user.getName(),
                         user.getEmail(),
                         user.getRole(),
-                        user.getJoinedAt()),
+                        user.getJoinedAt(),
+                        user.isEmailVerified(),
+                        user.getPendingEmail()),
                 new AccountView.PreferencesView(
                         preferences.getDailyGoalMinutes(),
                         preferences.isPublicProfile(),

@@ -2,5 +2,5 @@ package com.digitacourse.api.security;
 
 import java.util.UUID;
 
-public record AuthenticatedUser(UUID id, String email, String name) {
+public record AuthenticatedUser(UUID id, String email, String name, UUID sessionId) {
 }

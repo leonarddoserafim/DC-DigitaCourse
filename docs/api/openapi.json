@@ -1,0 +1,2485 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "DigitaCourse API",
+    "description" : "API REST do DigitaCourse: catálogo, autenticação, progresso,\nprivacidade e dados do aluno.\n\nAutenticação: envie o access token no cabeçalho\n`Authorization: Bearer <token>`. O access token é curto;\nrenove com `POST /api/auth/refresh` e o refresh token rotativo.\n",
+    "contact" : {
+      "name" : "DigitaCourse",
+      "email" : "contato@digitacourse.com"
+    },
+    "version" : "0.3.0"
+  },
+  "servers" : [ {
+    "url" : "/",
+    "description" : "Ambiente atual"
+  } ],
+  "tags" : [ {
+    "name" : "Conta",
+    "description" : "Perfil, sessões, segurança, privacidade e dados do aluno."
+  }, {
+    "name" : "Autenticação",
+    "description" : "Login, cadastro, sessão, confirmação de e-mail e recuperação de senha."
+  } ],
+  "paths" : {
+    "/api/me/verify-email/resend" : {
+      "post" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Reenvia a confirmação de e-mail",
+        "operationId" : "resendVerification",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/restore-demo" : {
+      "post" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Restaura e entra na conta de demonstração, quando habilitada",
+        "operationId" : "restoreDemo",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/reset-progress" : {
+      "post" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Apaga tentativas e lições concluídas",
+        "operationId" : "resetProgress",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/password" : {
+      "post" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Troca a senha com confirmação da senha atual",
+        "operationId" : "changePassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PasswordChangeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/consents" : {
+      "get" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Lista os consentimentos registrados",
+        "operationId" : "consents",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConsentView"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "post" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Registra o aceite das versões atuais dos termos e da privacidade",
+        "operationId" : "acceptConsents",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConsentView"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/lessons/{lessonId}/attempts" : {
+      "post" : {
+        "tags" : [ "lesson-controller" ],
+        "operationId" : "recordAttempt",
+        "parameters" : [ {
+          "name" : "lessonId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AttemptRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/verify-email" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Confirma o e-mail com um token de uso único",
+        "operationId" : "verifyEmail",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TokenRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/signup" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Cria uma conta e envia a confirmação de e-mail",
+        "operationId" : "signup",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SignupRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Conta criada",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "409" : {
+            "description" : "E-mail já cadastrado",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Redefine a senha com um token de uso único",
+        "operationId" : "resetPassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Senha redefinida; sessões revogadas",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Rotaciona o refresh token e emite um novo access token",
+        "operationId" : "refresh",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Sessão renovada",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Refresh token inválido, reutilizado ou revogado",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Encerra a sessão no servidor",
+        "operationId" : "logout",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LogoutRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Entra com e-mail e senha",
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Sessão criada",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Credenciais inválidas",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Muitas tentativas; veja Retry-After",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Solicita recuperação de senha sem revelar se o e-mail existe",
+        "operationId" : "forgotPassword",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ForgotPasswordRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Accepted",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/demo" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Entra na conta de demonstração, quando habilitada",
+        "operationId" : "demo",
+        "responses" : {
+          "404" : {
+            "description" : "Demonstração indisponível neste ambiente",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429" : {
+            "description" : "Limite de tentativas excedido",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 429
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Muitas solicitações. Aguarde antes de tentar novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/confirm-email-change" : {
+      "post" : {
+        "tags" : [ "Autenticação" ],
+        "summary" : "Confirma a alteração de e-mail",
+        "operationId" : "confirmEmailChange",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TokenRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/{notificationId}/read" : {
+      "patch" : {
+        "tags" : [ "notification-controller" ],
+        "operationId" : "markRead",
+        "parameters" : [ {
+          "name" : "notificationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/read-all" : {
+      "patch" : {
+        "tags" : [ "notification-controller" ],
+        "operationId" : "markAllRead",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me" : {
+      "get" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Retorna o estado completo da conta",
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Exclui a conta com confirmação forte",
+        "operationId" : "deleteAccount",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DeleteAccountRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "patch" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Atualiza nome, meta e preferências",
+        "operationId" : "updateProfile",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProfileUpdateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/email" : {
+      "patch" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Solicita a alteração de e-mail com confirmação no novo endereço",
+        "operationId" : "requestEmailChange",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmailChangeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Accepted",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/sessions" : {
+      "get" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Lista as sessões ativas",
+        "operationId" : "sessions",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SessionView"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Revoga todas as sessões, incluindo a atual",
+        "operationId" : "revokeAllSessions",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/me/export" : {
+      "get" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Exporta os dados pessoais do próprio aluno em JSON",
+        "operationId" : "export",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AccountExportView"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/health" : {
+      "get" : {
+        "tags" : [ "health-controller" ],
+        "operationId" : "health",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : { }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dev/mailbox" : {
+      "get" : {
+        "tags" : [ "dev-mailbox-controller" ],
+        "operationId" : "messages",
+        "parameters" : [ {
+          "name" : "to",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MailMessage"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/catalog" : {
+      "get" : {
+        "tags" : [ "catalog-controller" ],
+        "operationId" : "catalog",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CourseView"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/sessions/{sessionId}" : {
+      "delete" : {
+        "tags" : [ "Conta" ],
+        "summary" : "Revoga uma sessão específica",
+        "operationId" : "revokeSession",
+        "parameters" : [ {
+          "name" : "sessionId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Requisição inválida ou validação reprovada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 400
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Informe um e-mail válido."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Sessão ausente, expirada ou revogada",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "properties" : {
+                    "status" : {
+                      "type" : "integer",
+                      "format" : "int32",
+                      "example" : 401
+                    },
+                    "message" : {
+                      "type" : "string",
+                      "example" : "Sessão expirada. Entre novamente."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "MessageResponse" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AccountView" : {
+        "type" : "object",
+        "properties" : {
+          "user" : {
+            "$ref" : "#/components/schemas/UserView"
+          },
+          "prefs" : {
+            "$ref" : "#/components/schemas/PreferencesView"
+          },
+          "completedLessons" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "attempts" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AttemptView"
+            }
+          },
+          "notifications" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/NotificationView"
+            }
+          }
+        }
+      },
+      "AttemptView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "lessonId" : {
+            "type" : "string"
+          },
+          "lessonTitle" : {
+            "type" : "string"
+          },
+          "courseId" : {
+            "type" : "string"
+          },
+          "courseTitle" : {
+            "type" : "string"
+          },
+          "wpm" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "accuracy" : {
+            "type" : "number"
+          },
+          "durationSeconds" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "characters" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "errors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "xp" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AuthResponse" : {
+        "type" : "object",
+        "description" : "Sessão emitida pela API e estado completo da conta.",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "description" : "Access token JWT de vida curta.",
+            "example" : "eyJhbGciOiJIUzI1NiJ9..."
+          },
+          "refreshToken" : {
+            "type" : "string",
+            "description" : "Refresh token opaco e rotativo. Guarde-o para renovar a sessão."
+          },
+          "expiresIn" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Validade do access token em segundos.",
+            "example" : 900
+          },
+          "account" : {
+            "$ref" : "#/components/schemas/AccountView"
+          }
+        }
+      },
+      "NotificationView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "href" : {
+            "type" : "string"
+          },
+          "read" : {
+            "type" : "boolean"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PreferencesView" : {
+        "type" : "object",
+        "properties" : {
+          "dailyGoalMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "publicProfile" : {
+            "type" : "boolean"
+          },
+          "emailReminders" : {
+            "type" : "boolean"
+          },
+          "weeklySummary" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "UserView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string"
+          },
+          "joinedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "emailVerified" : {
+            "type" : "boolean"
+          },
+          "pendingEmail" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PasswordChangeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "currentPassword" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "newPassword" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 6
+          }
+        },
+        "required" : [ "currentPassword", "newPassword" ]
+      },
+      "ConsentView" : {
+        "type" : "object",
+        "description" : "Consentimento registrado para uma versão dos termos.",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          },
+          "acceptedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AttemptRequest" : {
+        "type" : "object",
+        "properties" : {
+          "wpm" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 400,
+            "minimum" : 0
+          },
+          "accuracy" : {
+            "type" : "number",
+            "format" : "double",
+            "maximum" : 100.0,
+            "minimum" : 0.0
+          },
+          "durationSeconds" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "errors" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          }
+        },
+        "required" : [ "accuracy", "durationSeconds", "errors", "wpm" ]
+      },
+      "TokenRequest" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "description" : "Token de uso único enviado por e-mail.",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "token" ]
+      },
+      "SignupRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 2
+          },
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 6
+          }
+        },
+        "required" : [ "email", "name", "password" ]
+      },
+      "ResetPasswordRequest" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 6
+          }
+        },
+        "required" : [ "password", "token" ]
+      },
+      "RefreshRequest" : {
+        "type" : "object",
+        "properties" : {
+          "refreshToken" : {
+            "type" : "string",
+            "description" : "Refresh token recebido no login.",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "refreshToken" ]
+      },
+      "LogoutRequest" : {
+        "type" : "object",
+        "properties" : {
+          "refreshToken" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email", "password" ]
+      },
+      "ForgotPasswordRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email" ]
+      },
+      "ProfileUpdateRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "dailyGoalMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "publicProfile" : {
+            "type" : "boolean"
+          },
+          "emailReminders" : {
+            "type" : "boolean"
+          },
+          "weeklySummary" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "EmailChangeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "newEmail" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "newEmail", "password" ]
+      },
+      "SessionView" : {
+        "type" : "object",
+        "description" : "Sessão ativa do aluno.",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "lastUsedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "ip" : {
+            "type" : "string"
+          },
+          "userAgent" : {
+            "type" : "string"
+          },
+          "current" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AccountExportView" : {
+        "type" : "object",
+        "description" : "Exportação dos dados pessoais do próprio aluno.",
+        "properties" : {
+          "exportedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "termsVersion" : {
+            "type" : "string"
+          },
+          "privacyVersion" : {
+            "type" : "string"
+          },
+          "account" : {
+            "$ref" : "#/components/schemas/AccountView"
+          },
+          "consents" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ConsentView"
+            }
+          },
+          "sessions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SessionView"
+            }
+          }
+        }
+      },
+      "MailMessage" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "to" : {
+            "type" : "string"
+          },
+          "subject" : {
+            "type" : "string"
+          },
+          "body" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "CourseView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "shortTitle" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "level" : {
+            "type" : "string"
+          },
+          "tone" : {
+            "type" : "string"
+          },
+          "duration" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "focus" : {
+            "type" : "string"
+          },
+          "modules" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ModuleView"
+            }
+          }
+        }
+      },
+      "LessonView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "duration" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "xp" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "focus" : {
+            "type" : "string"
+          },
+          "text" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ModuleView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "lessons" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LessonView"
+            }
+          }
+        }
+      },
+      "DeleteAccountRequest" : {
+        "type" : "object",
+        "properties" : {
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "confirmation" : {
+            "type" : "string",
+            "description" : "Confirmação literal: EXCLUIR.",
+            "example" : "EXCLUIR",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "confirmation", "password" ]
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "description" : "Access token JWT emitido por /api/auth/login.",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

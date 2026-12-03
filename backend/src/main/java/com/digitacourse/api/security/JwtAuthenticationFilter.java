@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
-import java.util.UUID;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,10 +20,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserRepository userRepository;
+    private final AuthSessionService sessionService;
 
-    public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository) {
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            UserRepository userRepository,
+            AuthSessionService sessionService) {
         this.jwtService = jwtService;
         this.userRepository = userRepository;
+        this.sessionService = sessionService;
     }
 
     @Override
@@ -39,11 +43,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
             String token = authorization.substring(7).trim();
             try {
-                UUID userId = jwtService.readUserId(token);
-                UserAccount user = userRepository.findById(userId).orElse(null);
-                if (user != null) {
+                JwtService.AccessClaims claims = jwtService.readAccessToken(token);
+                UserAccount user = userRepository.findById(claims.userId()).orElse(null);
+                if (user != null && sessionService.isActive(
+                        user, claims.sessionId(), claims.sessionVersion())) {
                     AuthenticatedUser principal = new AuthenticatedUser(
-                            user.getId(), user.getEmail(), user.getName());
+                            user.getId(),
+                            user.getEmail(),
+                            user.getName(),
+                            claims.sessionId());
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     principal,

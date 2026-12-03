@@ -37,4 +37,13 @@ public class UserAccount {
 
     @Column(name = "joined_at", nullable = false)
     private Instant joinedAt = Instant.now();
+
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = false;
+
+    @Column(name = "pending_email", length = 180)
+    private String pendingEmail;
+
+    @Column(name = "session_version", nullable = false)
+    private int sessionVersion = 0;
 }

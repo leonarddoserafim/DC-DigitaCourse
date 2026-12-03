@@ -1,8 +1,12 @@
 # Hospedagem temporária no Render (plano free).
 # Passo a passo: docs/hospedagem.md
 #
+# Este Blueprint roda a API com o perfil `prod` e mantém a demo habilitada
+# explicitamente para a avaliação acadêmica. Fora desse contexto, desligue
+# DIGITACOURSE_DEMO_ENABLED ou remova o opt-in de produção.
+#
 # Se o Render criar URLs diferentes de digitacourse-api.onrender.com e
-# digitacourse-web.onrender.com, atualize os dois valores marcados abaixo.
+# digitacourse-web.onrender.com, atualize os três valores marcados abaixo.
 
 databases:
   - name: digitacourse-db
@@ -22,6 +26,8 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
       - key: DIGITACOURSE_DB_HOST
         fromDatabase:
           name: digitacourse-db
@@ -45,7 +51,21 @@ services:
       - key: DIGITACOURSE_JWT_SECRET
         generateValue: true
       - key: DIGITACOURSE_CORS_ALLOWED_ORIGINS
-        value: https://digitacourse-web.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173 # ajuste se a URL do site mudar
+        value: https://digitacourse-web.onrender.com # ajuste se a URL do site mudar
+      - key: DIGITACOURSE_APP_BASE_URL
+        value: https://digitacourse-web.onrender.com # usado nos links dos e-mails
+      - key: DIGITACOURSE_MAIL_MODE
+        value: log # a demo não envia e-mail real; use smtp para envio de verdade
+      - key: DIGITACOURSE_MAIL_FROM
+        value: nao-responda@digitacourse.com
+      - key: DIGITACOURSE_DEMO_ENABLED
+        value: "true"
+      - key: DIGITACOURSE_DEMO_ALLOW_IN_PRODUCTION
+        value: "true" # opt-in exclusivo para o ambiente temporário de avaliação
+      - key: DIGITACOURSE_OPENAPI_ENABLED
+        value: "false"
+      - key: DIGITACOURSE_RATE_LIMIT_ENABLED
+        value: "true"
       - key: JAVA_TOOL_OPTIONS
         value: -Xmx256m -XX:+UseSerialGC
 
@@ -64,3 +84,13 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY

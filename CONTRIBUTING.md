@@ -163,7 +163,7 @@ Com essa configuração, uma falha de teste de API, teste de componente, E2E, ac
 ## Antes de abrir um PR
 
 - [ ] A mudança está no escopo de uma etapa ou entrega.
-- [ ] `mvn -B test` passa com 24/24 testes, quando o backend foi alterado.
+- [ ] `mvn -B test` passa com 55/55 testes, quando o backend foi alterado.
 - [ ] `npm ci`, `npm run test`, `npm run lint` e `npm run format:check` passam, quando o front-end foi alterado.
 - [ ] `npm run build` gera o build de produção, quando o front-end foi alterado.
 - [ ] `npm run test:e2e` passa com 23/23 testes (11 de fluxos e 12 de acessibilidade), quando fluxos de interface foram alterados.

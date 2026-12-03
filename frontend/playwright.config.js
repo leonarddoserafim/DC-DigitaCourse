@@ -49,6 +49,10 @@ export default defineConfig({
         DIGITACOURSE_DB_USER: e2eConfig.database.user,
         DIGITACOURSE_DB_PASSWORD: e2eConfig.database.password,
         DIGITACOURSE_JWT_SECRET: e2eConfig.jwtSecret,
+        // O fixture restaura a demo antes e depois de cada teste. Os limites de
+        // demonstração do perfil dev (10/min) bloqueariam a suíte; o rate limiting
+        // tem testes de integração próprios no backend.
+        DIGITACOURSE_RATE_LIMIT_ENABLED: 'false',
       },
     },
     {

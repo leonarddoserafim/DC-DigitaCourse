@@ -175,10 +175,14 @@ export default function SignupPage() {
               aria-describedby={error ? 'signup-error' : undefined}
             />
             <span>
-              Concordo com os termos de uso e com o tratamento dos meus dados para esta demonstração
-              local.
+              Concordo com os termos de uso e com o tratamento dos meus dados conforme a política de
+              privacidade.
             </span>
           </label>
+
+          <p className="auth-legal">
+            Leia a <Link to="/privacidade">política de privacidade e LGPD</Link> antes de continuar.
+          </p>
 
           <button className="btn btn--primary auth-submit" type="submit" disabled={submitting}>
             {submitting ? 'Criando sua conta…' : 'Criar minha conta'}

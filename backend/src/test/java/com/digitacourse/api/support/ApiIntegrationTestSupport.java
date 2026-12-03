@@ -56,6 +56,10 @@ public abstract class ApiIntegrationTestSupport {
                 .isEqualTo("digitacourse_test");
 
         jdbcTemplate.update("delete from users where email <> ?", DEMO_EMAIL);
+        jdbcTemplate.update("delete from auth_sessions");
+        jdbcTemplate.update("delete from auth_tokens");
+        jdbcTemplate.update("delete from user_consents");
+        jdbcTemplate.update("delete from audit_log");
         demoDataService.restoreDemoAccount();
     }
 

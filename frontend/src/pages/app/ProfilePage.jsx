@@ -4,10 +4,12 @@ import PageHeader from '../../components/app/PageHeader'
 import ProgressRing from '../../components/app/ProgressRing'
 import {
   ArrowUpRight,
+  Browser,
   Calendar,
   CheckCircle,
   Eye,
   Flame,
+  Lock,
   LogOut,
   Mail,
   RotateCcw,
@@ -30,8 +32,24 @@ import {
 const goalOptions = [5, 10, 15, 20]
 
 export default function ProfilePage() {
-  const { user, prefs, stats, courses, updateProfile, resetProgress, restoreDemo, logout } =
-    useApp()
+  const {
+    user,
+    prefs,
+    stats,
+    courses,
+    updateProfile,
+    resetProgress,
+    restoreDemo,
+    logout,
+    resendVerification,
+    changePassword,
+    requestEmailChange,
+    deleteAccount,
+    exportData,
+    listSessions,
+    revokeSession,
+    revokeAllSessions,
+  } = useApp()
   const { showToast } = useToast()
   const navigate = useNavigate()
 
@@ -47,6 +65,19 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [dangerAction, setDangerAction] = useState(null)
   const [dangerLoading, setDangerLoading] = useState(false)
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  })
+  const [emailForm, setEmailForm] = useState({ newEmail: '', password: '' })
+  const [deleteForm, setDeleteForm] = useState({ password: '', confirmation: '' })
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [securityBusy, setSecurityBusy] = useState('')
+  const [securityError, setSecurityError] = useState('')
+  const [securityNotice, setSecurityNotice] = useState('')
+  const [sessions, setSessions] = useState([])
+  const [sessionsOpen, setSessionsOpen] = useState(false)
 
   usePageMeta(
     'Perfil e ajustes — DigitaCourse',
@@ -138,6 +169,135 @@ export default function ProfilePage() {
     navigate('/entrar', { replace: true })
   }
 
+  const runSecurityAction = async (label, action, successMessage) => {
+    if (!action || securityBusy) return null
+    setSecurityBusy(label)
+    setSecurityError('')
+    setSecurityNotice('')
+    const result = await action()
+    setSecurityBusy('')
+    if (!result?.ok) {
+      setSecurityError(result?.error ?? 'Não foi possível concluir a operação.')
+      return null
+    }
+    if (successMessage) setSecurityNotice(successMessage)
+    return result
+  }
+
+  const handlePasswordChange = async (event) => {
+    event.preventDefault()
+    if (!changePassword) return
+    if (passwordForm.newPassword.length < 6) {
+      setSecurityError('A nova senha precisa ter pelo menos 6 caracteres.')
+      return
+    }
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      setSecurityError('As senhas precisam ser iguais.')
+      return
+    }
+    const result = await runSecurityAction(
+      'password',
+      () => changePassword(passwordForm.currentPassword, passwordForm.newPassword),
+      'Senha alterada. Todas as sessões foram encerradas.',
+    )
+    if (!result) return
+    showToast('Senha alterada', 'Entre novamente com a nova senha.')
+    setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' })
+    navigate('/entrar', { replace: true })
+  }
+
+  const handleEmailChange = async (event) => {
+    event.preventDefault()
+    if (!requestEmailChange) return
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailForm.newEmail.trim())) {
+      setSecurityError('Informe um novo e-mail válido.')
+      return
+    }
+    const result = await runSecurityAction(
+      'email',
+      () => requestEmailChange(emailForm.newEmail.trim(), emailForm.password),
+      null,
+    )
+    if (!result) return
+    setEmailForm({ newEmail: '', password: '' })
+    setSecurityNotice(
+      result.message ??
+        'Enviamos uma confirmação para o novo endereço. O e-mail atual continua ativo até a confirmação.',
+    )
+    showToast('Confirme o novo e-mail', 'A alteração só vale depois da confirmação.')
+  }
+
+  const handleExport = async () => {
+    const result = await runSecurityAction(
+      'export',
+      exportData,
+      'Exportação gerada em JSON. O download deve começar automaticamente.',
+    )
+    if (result) showToast('Dados exportados', 'O arquivo JSON foi gerado com os dados da conta.')
+  }
+
+  const handleSessions = async () => {
+    if (sessionsOpen) {
+      setSessionsOpen(false)
+      return
+    }
+    const result = await runSecurityAction('sessions', listSessions, null)
+    if (!result) return
+    setSessions(result.sessions ?? [])
+    setSessionsOpen(true)
+  }
+
+  const handleRevokeSession = async (sessionId) => {
+    if (!revokeSession) return
+    setSecurityError('')
+    const result = await revokeSession(sessionId)
+    if (!result.ok) {
+      setSecurityError(result.error)
+      return
+    }
+    setSessions(result.sessions ?? [])
+    showToast('Sessão encerrada', 'O dispositivo selecionado foi desconectado.')
+  }
+
+  const handleRevokeAllSessions = async () => {
+    if (!revokeAllSessions) return
+    setSecurityError('')
+    const result = await revokeAllSessions()
+    if (!result.ok) {
+      setSecurityError(result.error)
+      return
+    }
+    showToast('Sessões encerradas', 'Todos os dispositivos foram desconectados.')
+    navigate('/entrar', { replace: true })
+  }
+
+  const handleResendVerification = async () => {
+    const result = await runSecurityAction('verify', resendVerification, null)
+    if (result) {
+      setSecurityNotice(
+        result.message ?? 'Se o endereço estiver pendente, enviaremos uma nova confirmação.',
+      )
+      showToast('Confirmação reenviada', 'Verifique a caixa de entrada do seu e-mail.')
+    }
+  }
+
+  const handleDeleteAccount = async (event) => {
+    event.preventDefault()
+    if (!deleteAccount) return
+    if (deleteForm.confirmation.trim().toUpperCase() !== 'EXCLUIR') {
+      setSecurityError('Digite EXCLUIR para confirmar a exclusão definitiva.')
+      return
+    }
+    const result = await runSecurityAction(
+      'delete',
+      () => deleteAccount(deleteForm.password, 'EXCLUIR'),
+      null,
+    )
+    if (!result) return
+    showToast('Conta excluída', 'Seus dados pessoais foram apagados.')
+    navigate('/', { replace: true })
+  }
+
   const completedCourses = courses.filter((course) => course.complete).length
   const overallPercent = courses.length
     ? Math.round(
@@ -174,6 +334,23 @@ export default function ProfilePage() {
               <Shield size={14} />
               {user?.role ?? 'Aluno'} · demonstração
             </span>
+
+            {user?.emailVerified === false && (
+              <span className="profile-identity__pending">
+                <Mail size={14} />
+                E-mail ainda não confirmado.
+                <button type="button" onClick={handleResendVerification}>
+                  Reenviar confirmação
+                </button>
+              </span>
+            )}
+
+            {user?.pendingEmail && (
+              <span className="profile-identity__pending">
+                <Mail size={14} />
+                Alteração pendente para {user.pendingEmail}.
+              </span>
+            )}
 
             <div className="profile-identity__joined">
               <Calendar size={15} />
@@ -277,7 +454,7 @@ export default function ProfilePage() {
                   <input type="email" value={user?.email ?? ''} readOnly disabled />
                 </span>
                 <span className="field__hint">
-                  O e-mail é a chave da conta e não pode ser alterado.
+                  Para trocar o e-mail, use a seção de segurança abaixo e confirme o novo endereço.
                 </span>
               </label>
             </div>
@@ -407,12 +584,257 @@ export default function ProfilePage() {
             </p>
           </section>
 
+          <section className="app-panel profile-security" data-reveal>
+            <div className="app-panel__head">
+              <div>
+                <span className="app-eyebrow">Segurança e privacidade</span>
+                <h2>Proteja seu acesso.</h2>
+                <p>
+                  Troque a senha, atualize o e-mail, encerre sessões e leve seus dados com você.
+                </p>
+              </div>
+              <Link className="app-panel__link" to="/privacidade">
+                Política de privacidade
+                <ArrowUpRight size={15} />
+              </Link>
+            </div>
+
+            {securityError && (
+              <div className="auth-alert" role="alert">
+                {securityError}
+              </div>
+            )}
+
+            {securityNotice && (
+              <div className="profile-security__notice" role="status">
+                <CheckCircle size={16} />
+                {securityNotice}
+              </div>
+            )}
+
+            <div className="profile-security__grid">
+              <form className="profile-security__block" onSubmit={handlePasswordChange}>
+                <strong>
+                  <Lock size={16} />
+                  Trocar senha
+                </strong>
+                <p>Confirme a senha atual. Todas as sessões serão encerradas por segurança.</p>
+
+                <label className="field">
+                  <span className="field__label">Senha atual</span>
+                  <span className="field__control">
+                    <input
+                      type="password"
+                      value={passwordForm.currentPassword}
+                      onChange={(event) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          currentPassword: event.target.value,
+                        }))
+                      }
+                      autoComplete="current-password"
+                      required
+                    />
+                  </span>
+                </label>
+
+                <label className="field">
+                  <span className="field__label">Nova senha</span>
+                  <span className="field__control">
+                    <input
+                      type="password"
+                      value={passwordForm.newPassword}
+                      onChange={(event) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          newPassword: event.target.value,
+                        }))
+                      }
+                      autoComplete="new-password"
+                      minLength={6}
+                      required
+                    />
+                  </span>
+                </label>
+
+                <label className="field">
+                  <span className="field__label">Confirmar nova senha</span>
+                  <span className="field__control">
+                    <input
+                      type="password"
+                      value={passwordForm.confirmPassword}
+                      onChange={(event) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          confirmPassword: event.target.value,
+                        }))
+                      }
+                      autoComplete="new-password"
+                      minLength={6}
+                      required
+                    />
+                  </span>
+                </label>
+
+                <button
+                  className="btn btn--outline btn--sm"
+                  type="submit"
+                  disabled={securityBusy === 'password'}
+                >
+                  {securityBusy === 'password' ? 'Alterando…' : 'Alterar senha'}
+                </button>
+              </form>
+
+              <form className="profile-security__block" onSubmit={handleEmailChange}>
+                <strong>
+                  <Mail size={16} />
+                  Alterar e-mail
+                </strong>
+                <p>
+                  O e-mail atual continua ativo até você confirmar o novo endereço pelo link
+                  enviado.
+                </p>
+
+                <label className="field">
+                  <span className="field__label">Novo e-mail</span>
+                  <span className="field__control">
+                    <input
+                      type="email"
+                      value={emailForm.newEmail}
+                      onChange={(event) =>
+                        setEmailForm((current) => ({
+                          ...current,
+                          newEmail: event.target.value,
+                        }))
+                      }
+                      autoComplete="email"
+                      required
+                    />
+                  </span>
+                </label>
+
+                <label className="field">
+                  <span className="field__label">Senha atual</span>
+                  <span className="field__control">
+                    <input
+                      type="password"
+                      value={emailForm.password}
+                      onChange={(event) =>
+                        setEmailForm((current) => ({
+                          ...current,
+                          password: event.target.value,
+                        }))
+                      }
+                      autoComplete="current-password"
+                      required
+                    />
+                  </span>
+                </label>
+
+                <button
+                  className="btn btn--outline btn--sm"
+                  type="submit"
+                  disabled={securityBusy === 'email'}
+                >
+                  {securityBusy === 'email' ? 'Enviando…' : 'Solicitar alteração'}
+                </button>
+              </form>
+            </div>
+
+            <div className="profile-security__rows">
+              <div className="profile-security__row">
+                <span>
+                  <strong>Exportar meus dados</strong>
+                  <small>Baixe um JSON com conta, consentimentos, sessões e progresso.</small>
+                </span>
+                <button
+                  className="btn btn--outline btn--sm"
+                  type="button"
+                  onClick={handleExport}
+                  disabled={securityBusy === 'export'}
+                >
+                  {securityBusy === 'export' ? 'Gerando…' : 'Exportar dados'}
+                </button>
+              </div>
+
+              <div className="profile-security__row">
+                <span>
+                  <strong>Sessões ativas</strong>
+                  <small>Veja os dispositivos conectados e encerre qualquer um deles.</small>
+                </span>
+                <div className="profile-security__row-actions">
+                  <button
+                    className="btn btn--outline btn--sm"
+                    type="button"
+                    onClick={handleSessions}
+                    disabled={securityBusy === 'sessions'}
+                  >
+                    <Browser size={14} />
+                    {sessionsOpen ? 'Ocultar sessões' : 'Ver sessões'}
+                  </button>
+                  <button
+                    className="btn btn--outline btn--sm"
+                    type="button"
+                    onClick={handleRevokeAllSessions}
+                  >
+                    Encerrar todas
+                  </button>
+                </div>
+              </div>
+
+              {user?.emailVerified === false && (
+                <div className="profile-security__row">
+                  <span>
+                    <strong>Confirmar e-mail</strong>
+                    <small>Reenvie o link de confirmação para o endereço da conta.</small>
+                  </span>
+                  <button
+                    className="btn btn--outline btn--sm"
+                    type="button"
+                    onClick={handleResendVerification}
+                    disabled={securityBusy === 'verify'}
+                  >
+                    Reenviar confirmação
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {sessionsOpen && (
+              <div className="profile-sessions">
+                {sessions.length === 0 && <p>Nenhuma sessão ativa encontrada.</p>}
+                {sessions.map((session) => (
+                  <div key={session.id} className="profile-sessions__item">
+                    <span>
+                      <strong>
+                        {session.current ? 'Este dispositivo' : session.userAgent || 'Dispositivo'}
+                      </strong>
+                      <small>
+                        Último uso em {formatFullDate(session.lastUsedAt)}
+                        {session.ip ? ` · IP ${session.ip}` : ''}
+                      </small>
+                    </span>
+                    {!session.current && (
+                      <button
+                        className="btn btn--outline btn--sm"
+                        type="button"
+                        onClick={() => handleRevokeSession(session.id)}
+                      >
+                        Encerrar
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
           <section className="app-panel profile-danger" data-reveal>
             <div className="app-panel__head">
               <div>
                 <span className="app-eyebrow">Zona de cuidado</span>
-                <h2>Dados de demonstração</h2>
-                <p>Estas ações alteram os dados salvos da sua conta no banco.</p>
+                <h2>Controle total da conta</h2>
+                <p>Estas ações alteram ou apagam os dados salvos da sua conta no banco.</p>
               </div>
             </div>
 
@@ -446,6 +868,25 @@ export default function ProfilePage() {
                 >
                   <Spark size={14} />
                   Restaurar demo
+                </button>
+              </div>
+
+              <div className="profile-danger__row">
+                <span>
+                  <strong>Excluir minha conta</strong>
+                  <small>
+                    Apaga cadastro, preferências, progresso e sessões. A exclusão é definitiva.
+                  </small>
+                </span>
+                <button
+                  className="btn btn--outline btn--sm"
+                  type="button"
+                  onClick={() => {
+                    setDeleteOpen(true)
+                    setSecurityError('')
+                  }}
+                >
+                  Excluir conta
                 </button>
               </div>
             </div>
@@ -482,6 +923,68 @@ export default function ProfilePage() {
                   </button>
                 </div>
               </div>
+            )}
+
+            {deleteOpen && (
+              <form className="profile-delete" onSubmit={handleDeleteAccount}>
+                <strong>Exclusão definitiva</strong>
+                <p>
+                  Esta ação não pode ser desfeita. Para confirmar, informe a senha e digite EXCLUIR.
+                </p>
+
+                <label className="field">
+                  <span className="field__label">Senha atual</span>
+                  <span className="field__control">
+                    <input
+                      type="password"
+                      value={deleteForm.password}
+                      onChange={(event) =>
+                        setDeleteForm((current) => ({
+                          ...current,
+                          password: event.target.value,
+                        }))
+                      }
+                      autoComplete="current-password"
+                      required
+                    />
+                  </span>
+                </label>
+
+                <label className="field">
+                  <span className="field__label">Digite EXCLUIR</span>
+                  <span className="field__control">
+                    <input
+                      type="text"
+                      value={deleteForm.confirmation}
+                      onChange={(event) =>
+                        setDeleteForm((current) => ({
+                          ...current,
+                          confirmation: event.target.value,
+                        }))
+                      }
+                      placeholder="EXCLUIR"
+                      required
+                    />
+                  </span>
+                </label>
+
+                <div className="profile-delete__actions">
+                  <button
+                    className="btn btn--outline btn--sm"
+                    type="button"
+                    onClick={() => setDeleteOpen(false)}
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    className="btn btn--primary btn--sm"
+                    type="submit"
+                    disabled={securityBusy === 'delete'}
+                  >
+                    {securityBusy === 'delete' ? 'Excluindo…' : 'Excluir definitivamente'}
+                  </button>
+                </div>
+              </form>
             )}
 
             {stats.attempts === 0 && (

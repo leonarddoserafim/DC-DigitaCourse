@@ -8,7 +8,7 @@
 | **Stack** | Spring Boot 3.4.5, Java 21, PostgreSQL 17.6, Flyway, React 18 + Vite 8 |
 | **Idioma** | Português (pt-BR) |
 
-> **Evolução posterior:** a limitação de testes versionados foi resolvida na [Entrega 01 do roadmap de evolução](../entregas/entrega-01-testes-de-integracao.md). Este documento permanece como registro histórico da Etapa 03.
+> **Evolução posterior:** a limitação de testes versionados foi resolvida na [Entrega 01 do roadmap de evolução](../entregas/entrega-01-testes-de-integracao.md). A rota pública `POST /api/auth/demo/restore` descrita abaixo foi substituída na [Entrega 11](../entregas/entrega-11-perfis.md) por `POST /api/me/restore-demo`, autenticada. Este documento permanece como registro histórico da Etapa 03.
 
 ---
 

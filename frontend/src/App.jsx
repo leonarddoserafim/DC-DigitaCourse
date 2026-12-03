@@ -6,6 +6,7 @@ import ProtectedRoute, { PublicOnlyRoute } from './components/app/ProtectedRoute
 import LandingPage from './pages/LandingPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PracticePage from './pages/PracticePage'
+import PrivacyPage from './pages/PrivacyPage'
 import AchievementsPage from './pages/app/AchievementsPage'
 import ChallengesPage from './pages/app/ChallengesPage'
 import CourseDetailPage from './pages/app/CourseDetailPage'
@@ -17,7 +18,9 @@ import ProgressPage from './pages/app/ProgressPage'
 import RankingPage from './pages/app/RankingPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import LoginPage from './pages/auth/LoginPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import SignupPage from './pages/auth/SignupPage'
+import TokenConfirmationPage from './pages/auth/TokenConfirmationPage'
 
 export default function App() {
   const location = useLocation()
@@ -34,6 +37,11 @@ export default function App() {
           <Route path="/cadastro" element={<SignupPage />} />
           <Route path="/recuperar-senha" element={<ForgotPasswordPage />} />
         </Route>
+
+        <Route path="/verificar-email" element={<TokenConfirmationPage mode="verify-email" />} />
+        <Route path="/confirmar-email" element={<TokenConfirmationPage mode="confirm-email" />} />
+        <Route path="/redefinir-senha" element={<ResetPasswordPage />} />
+        <Route path="/privacidade" element={<PrivacyPage />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/app/praticar/:lessonId" element={<PracticePage />} />
